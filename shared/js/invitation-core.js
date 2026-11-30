@@ -239,34 +239,131 @@ document.addEventListener("DOMContentLoaded", () => {
       ? `https://wa.me/${INVITATION_CONFIG.telefonoWhatsApp}?text=${encodeURIComponent("Hola " + INVITATION_CONFIG.nombrePrincipal + ", deseo consultar o modificar los datos de mi confirmación.")}`
       : `https://wa.me/?text=${encodeURIComponent("Hola " + INVITATION_CONFIG.nombrePrincipal + ", deseo consultar o modificar los datos de mi confirmación.")}`;
 
+    // 1. Determinar texto de contacto según el tipo de evento (boda | xv | fiesta/graduacion)
+    const identificadorEvento = (
+      INVITATION_CONFIG.tipoEvento ||
+      INVITATION_CONFIG.storageKey ||
+      window.location.pathname
+    ).toLowerCase();
+
+    const esXV = identificadorEvento.includes("xv");
+    const esFiesta =
+      identificadorEvento.includes("fiesta") ||
+      identificadorEvento.includes("graduacion");
+
+    let textoBotonContacto = "Contactar a los Novios";
+    if (esXV) {
+      textoBotonContacto = "Contactar con la festejada";
+    } else if (esFiesta) {
+      textoBotonContacto = "Contactar al responsable";
+    }
+
+    // 2. Detectar si el fondo de la tarjeta/página es oscuro o claro para adaptar contraste de letras
+    const clasesContenedor = rsvpCardContainer.className || "";
+    const clasesBody = document.body.className || "";
+    const esTemaCeleste =
+      clasesContenedor.includes("sky-") || clasesBody.includes("sky-");
+    const esTemaCalido =
+      clasesContenedor.includes("amber-") || clasesBody.includes("amber-");
+
+    let esFondoOscuro =
+      !clasesContenedor.includes("bg-white") &&
+      (clasesBody.includes("text-champagne") ||
+        (esXV && !esTemaCeleste && !esTemaCalido) ||
+        esFiesta);
+
+    const bgRgb = window
+      .getComputedStyle(rsvpCardContainer)
+      .backgroundColor.match(/\d+/g);
+    if (bgRgb && bgRgb.length >= 3) {
+      const [r, g, b] = bgRgb.map(Number);
+      const esTransparente = r === 0 && g === 0 && b === 0 && bgRgb[3] === "0";
+      if (!esTransparente) {
+        const luminancia = (r * 299 + g * 587 + b * 114) / 1000;
+        esFondoOscuro = luminancia < 128;
+      }
+    }
+
+    // 3. Definir paleta de clases según contraste (Fondo Oscuro -> Letras Claras | Fondo Claro -> Letras Oscuras)
+    const colorAcento = esTemaCalido
+      ? "text-orange-700"
+      : esTemaCeleste
+        ? "text-sky-700"
+        : esXV
+          ? "text-roseGold"
+          : esFondoOscuro
+            ? "text-gold"
+            : "text-gold-dark";
+    const claseIcono = esFondoOscuro
+      ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+      : "bg-emerald-100 text-emerald-600 border-emerald-200";
+    const claseTitulo = esFondoOscuro
+      ? "text-champagne"
+      : esTemaCalido
+        ? "text-[#2B140A]"
+        : esTemaCeleste
+          ? "text-slate-900"
+          : "text-wedding-text";
+    const claseParrafo = esFondoOscuro
+      ? "text-gray-200"
+      : esTemaCalido
+        ? "text-[#5C3A21]"
+        : esTemaCeleste
+          ? "text-slate-600"
+          : "text-wedding-muted";
+    const claseSubtexto = esFondoOscuro
+      ? "text-gray-300"
+      : esTemaCalido
+        ? "text-[#7C5236]"
+        : esTemaCeleste
+          ? "text-slate-500"
+          : "text-wedding-muted";
+    const claseSeparador = esFondoOscuro
+      ? "border-white/15"
+      : esTemaCalido
+        ? "border-amber-200"
+        : esTemaCeleste
+          ? "border-sky-200"
+          : "border-wedding-border/60";
+    const claseBoton = esFondoOscuro
+      ? esXV
+        ? "bg-[#221b1d] hover:bg-roseGold/20 text-champagne border-roseGold/40 hover:border-roseGold"
+        : "bg-white/10 hover:bg-gold/20 text-champagne border-gold/40 hover:border-gold"
+      : esTemaCalido
+        ? "bg-[#FFF8EB] hover:bg-amber-100 text-[#2B140A] border-amber-400 hover:border-orange-500"
+        : esTemaCeleste
+          ? "bg-sky-50 hover:bg-sky-100 text-slate-900 border-sky-300 hover:border-sky-500"
+          : "bg-wedding-bg hover:bg-gold/15 text-wedding-text border-wedding-border hover:border-gold";
+    const claseIconoWa = esFondoOscuro ? "text-emerald-400" : "text-emerald-600";
+
     // Contenido extra para demos
     const demoRefreshBtn = INVITATION_CONFIG.isDemo
-      ? `<button onclick="localStorage.removeItem('${INVITATION_CONFIG.storageKey}'); location.reload();" class="text-[11px] text-gold-dark hover:underline font-bold mt-1 cursor-pointer">↻ Probar formulario nuevamente (Modo Demo)</button>`
+      ? `<button onclick="localStorage.removeItem('${INVITATION_CONFIG.storageKey}'); location.reload();" class="text-[11px] ${colorAcento} hover:underline font-bold mt-1 cursor-pointer">↻ Probar formulario nuevamente (Modo Demo)</button>`
       : "";
 
     rsvpCardContainer.innerHTML = `
       <div class="text-center py-4 space-y-4">
-        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto border border-emerald-200 shadow-sm">
+        <div class="w-16 h-16 ${claseIcono} rounded-full flex items-center justify-center mx-auto border shadow-sm">
           <i data-lucide="check-check" class="w-8 h-8"></i>
         </div>
         
         <div>
-          <span class="text-xs uppercase tracking-widest text-gold-dark font-mono font-bold block mb-1">Estado de Respuesta</span>
-          <h4 class="serif text-2xl sm:text-3xl italic text-wedding-text font-bold">¡Asistencia ya Registrada!</h4>
+          <span class="text-xs uppercase tracking-widest ${colorAcento} font-mono font-bold block mb-1">Estado de Respuesta</span>
+          <h4 class="serif text-2xl sm:text-3xl italic ${claseTitulo} font-bold">¡Asistencia ya Registrada!</h4>
         </div>
         
-        <p class="text-sm sm:text-base text-wedding-muted leading-relaxed max-w-sm mx-auto">
+        <p class="text-sm sm:text-base ${claseParrafo} leading-relaxed max-w-sm mx-auto">
           Tu confirmación para este evento ya ha sido guardada previamente en este dispositivo.
         </p>
 
-        <div class="pt-2 border-t border-wedding-border/60 flex flex-col items-center gap-3">
-          <p class="text-xs text-wedding-muted">¿Deseas modificar tus pases o cancelar?</p>
+        <div class="pt-3 border-t ${claseSeparador} flex flex-col items-center gap-3">
+          <p class="text-xs ${claseSubtexto}">¿Deseas modificar tus pases o cancelar?</p>
           <a 
             href="${waDestino}" 
             target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-wedding-bg hover:bg-gold/15 text-wedding-text border border-wedding-border hover:border-gold rounded-full text-xs font-bold transition-all"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 ${claseBoton} border rounded-full text-xs font-bold transition-all"
           >
-            <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i> Contactar a los Novios
+            <i data-lucide="message-circle" class="w-4 h-4 ${claseIconoWa}"></i> ${textoBotonContacto}
           </a>
           ${demoRefreshBtn}
         </div>
@@ -285,7 +382,6 @@ document.addEventListener("DOMContentLoaded", () => {
     guestNameInput.addEventListener("input", () => {
       if (guestNameInput.value.trim().length > 0) {
         guestNameInput.classList.remove("border-rose-500", "bg-rose-50/30");
-        guestNameInput.classList.add("border-wedding-border");
         if (guestNameError) guestNameError.classList.add("hidden");
       }
     });
@@ -299,8 +395,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // Validación estricta
       if (name.length < 3) {
         if (guestNameInput) {
-          guestNameInput.classList.remove("border-wedding-border");
-          guestNameInput.classList.add("border-rose-500", "bg-rose-50/30");
+          guestNameInput.classList.add("border-rose-500");
           guestNameInput.focus();
         }
         if (guestNameError) {

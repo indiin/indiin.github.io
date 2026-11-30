@@ -7,6 +7,7 @@
 const INVITATION_CONFIG = {
   // --- TIPO DE PROYECTO ---
   isDemo: false,
+  tipoEvento: "boda", // 'boda' | 'xv' | 'fiesta'
 
   // --- PAQUETE Y FUNCIONES ---
   plan: "vip", // 'esencial' | 'vip'

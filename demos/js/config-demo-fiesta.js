@@ -1,5 +1,6 @@
 const INVITATION_CONFIG = {
   isDemo: true,
+  tipoEvento: "fiesta",
   clearStorageOnLoad: true, // Limpia la prueba al refrescar
   plan: "vip",
   soloAdultos: false,

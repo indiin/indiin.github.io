@@ -4,6 +4,7 @@
  */
 const INVITATION_CONFIG = {
   isDemo: true,
+  tipoEvento: "boda",
   clearStorageOnLoad: true, // Limpia el storage para facilitar pruebas
 
   plan: "vip",
