@@ -39,3 +39,67 @@
 
 .script { font-family: "Great Vibes", cursive; font-weight: 400; font-style: normal; }
 
+/* Efecto shimmer elegante para botones de Demos interactivas */
+.demo-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.demo-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(244, 235, 217, 0.14) 45%,
+    rgba(212, 175, 55, 0.28) 55%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  animation: demoShimmerSweep 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+.demo-shimmer:hover::after {
+  animation-duration: 1.6s;
+}
+
+@keyframes demoShimmerSweep {
+  0%, 55% {
+    left: -130%;
+  }
+  100% {
+    left: 160%;
+  }
+}
+
+/* Transición suave al cambiar de tipo de evento en paquetes */
+@keyframes softReveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.soft-reveal {
+  animation: softReveal 0.28s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-shimmer::after {
+    animation: none;
+  }
+  .animate-ping {
+    animation: none !important;
+  }
+}
+
+

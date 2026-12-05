@@ -362,11 +362,17 @@ document.addEventListener("DOMContentLoaded", () => {
     footerBtn.href = `https://wa.me/${WHATSAPP_CONFIG.telefono}?text=${encodeURIComponent(WHATSAPP_CONFIG.mensajeGeneral)}`;
   }
 
-  // 4. Función de actualización reactiva
-  function updateCardContent(card) {
+  const shortLabels = {
+    boda: "Boda",
+    xv: "XV Años",
+    fiesta: "Graduación / Fiesta",
+  };
+
+  let activeEventType = "boda";
+
+  // 4. Función de actualización reactiva para las tarjetas de paquetes
+  function updateCardContent(card, eventType, animate = false) {
     const tier = card.getAttribute("data-tier");
-    const select = card.querySelector(".package-select");
-    const eventType = select.value;
     const spec = packageSpecs[eventType];
     const items = spec[tier];
 
@@ -392,13 +398,29 @@ document.addEventListener("DOMContentLoaded", () => {
       })
       .join("");
 
-    // B. Parámetros de URL
+    if (animate) {
+      listEl.classList.remove("soft-reveal");
+      void listEl.offsetWidth;
+      listEl.classList.add("soft-reveal");
+    }
+
+    // B. Parámetros de URL y sub-etiqueta clara en el botón interactivo de Demo
     const demoQuery =
       tier === "signature"
-        ? "?plan=vip&invitado=Familia+Ramírez&pases=2"
+        ? "?plan=vip&invitado=Familia+Ram%C3%ADrez&pases=2"
         : "?plan=esencial";
     const demoLink = card.querySelector(".package-demo-link");
-    demoLink.href = `${spec.demoFile}${demoQuery}`;
+    if (demoLink) {
+      demoLink.href = `${spec.demoFile}${demoQuery}`;
+    }
+
+    const demoSublabel = card.querySelector(".demo-btn-sublabel");
+    if (demoSublabel) {
+      demoSublabel.textContent =
+        tier === "signature"
+          ? `${shortLabels[eventType]} · Boleto VIP personalizado`
+          : `${shortLabels[eventType]} · Plan Esencial — Toca para abrir`;
+    }
 
     // C. Mensaje de WhatsApp
     const orderBtn = card.querySelector(".package-order-btn");
@@ -407,17 +429,58 @@ document.addEventListener("DOMContentLoaded", () => {
       signature: "Signature VIP ($1,490 MXN)",
     };
     const msg = `Hola INDIIN, me interesa contratar el Paquete ${tierNames[tier]} para mi evento de ${spec.label}.`;
-    orderBtn.href = `https://wa.me/${WHATSAPP_CONFIG.telefono}?text=${encodeURIComponent(msg)}`;
-
-    // D. Reinicializar iconos
-    lucide.createIcons();
+    if (orderBtn) {
+      orderBtn.href = `https://wa.me/${WHATSAPP_CONFIG.telefono}?text=${encodeURIComponent(msg)}`;
+    }
   }
 
-  // 5. Inicializar y registrar eventos
-  document.querySelectorAll(".package-card").forEach((card) => {
-    updateCardContent(card);
-    card.querySelector(".package-select").addEventListener("change", () => {
-      updateCardContent(card);
+  // Sincronizar todos los selectores visuales de evento (superior y dentro de cada tarjeta)
+  function syncEventSelection(eventType, animate = true) {
+    activeEventType = eventType;
+
+    // Pills globales (arriba de los paquetes)
+    document.querySelectorAll(".event-pill").forEach((btn) => {
+      const isSelected = btn.getAttribute("data-event-choice") === eventType;
+      btn.setAttribute("aria-selected", String(isSelected));
+      btn.classList.toggle("bg-gold", isSelected);
+      btn.classList.toggle("text-black", isSelected);
+      btn.classList.toggle("font-semibold", isSelected);
+      btn.classList.toggle("shadow-gold-glow", isSelected);
+      btn.classList.toggle("text-champagne/75", !isSelected);
+      btn.classList.toggle("hover:text-champagne", !isSelected);
+      btn.classList.toggle("hover:bg-white/5", !isSelected);
+    });
+
+    // Mini pills dentro de cada tarjeta
+    document.querySelectorAll(".event-pill-mini").forEach((btn) => {
+      const isSelected = btn.getAttribute("data-event-choice") === eventType;
+      btn.setAttribute("aria-pressed", String(isSelected));
+      btn.classList.toggle("bg-gold", isSelected);
+      btn.classList.toggle("text-black", isSelected);
+      btn.classList.toggle("font-semibold", isSelected);
+      btn.classList.toggle("text-[#9E9C94]", !isSelected);
+      btn.classList.toggle("hover:text-champagne", !isSelected);
+      btn.classList.toggle("hover:bg-white/5", !isSelected);
+    });
+
+    // Actualizar ambas tarjetas
+    document.querySelectorAll(".package-card").forEach((card) => {
+      updateCardContent(card, eventType, animate);
+    });
+
+    // Reinicializar iconos dinámicos de Lucide
+    if (window.lucide) lucide.createIcons();
+  }
+
+  // 5. Inicializar y registrar eventos de selección
+  document.querySelectorAll("[data-event-choice]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const chosen = btn.getAttribute("data-event-choice");
+      if (chosen && chosen !== activeEventType) {
+        syncEventSelection(chosen, true);
+      }
     });
   });
+
+  syncEventSelection(activeEventType, false);
 });
