@@ -1,0 +1,7 @@
+# Archivos promocionales y exportación de marketing (no publicar en GitHub Pages)
+marketing/
+
+# Dependencias locales de Node.js y logs temporales de Chromium
+node_modules/
+debug.log
+

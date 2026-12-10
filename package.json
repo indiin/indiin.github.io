@@ -1,0 +1,12 @@
+{
+  "name": "indiin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "INDIIN — Invitaciones Digitales Interactivas",
+  "scripts": {
+    "export:whatsapp": "node marketing/exportar-png.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}
