@@ -22,5 +22,7 @@ const INVITATION_CONFIG = {
   sheetScriptUrl: "", // No aplica en Paquete Esencial
 
   // --- ALMACENAMIENTO LOCAL ---
-  storageKey: "rsvp_xv_britany_altair_2027_ene",
+  // Nueva versión de storageKey para "borrón y cuenta nueva" en dispositivos bloqueados previamente
+  storageKey: "rsvp_xv_britany_altair_2027_ene_v2",
+  legacyStorageKeys: ["rsvp_xv_britany_altair_2027_ene"],
 };

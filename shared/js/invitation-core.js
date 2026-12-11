@@ -223,21 +223,171 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(updateCountdown, 1000); // Actualizar cada segundo
 
   // ==========================================
-  // MÓDULO 6: RSVP Y LOCALSTORAGE
+  // MÓDULO 6: RSVP, LOCALSTORAGE Y WHATSAPP (MOBILE-SAFE)
   // ==========================================
 
-  // Si es una demo, opcionalmente limpiamos el storage al cargar para que siempre puedan probar el formulario
-  if (INVITATION_CONFIG.isDemo && INVITATION_CONFIG.clearStorageOnLoad) {
-    localStorage.removeItem(INVITATION_CONFIG.storageKey);
+  // Helpers seguros para localStorage (evitan errores en Safari privado / WebViews)
+  function safeStorageGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function safeStorageSet(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch {
+      // Ignorar en navegadores con almacenamiento restringido
+    }
+  }
+
+  function safeStorageRemove(key) {
+    try {
+      window.localStorage.removeItem(key);
+    } catch {
+      // Ignorar en navegadores con almacenamiento restringido
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function isMobileDevice() {
+    return (
+      /Android|iPhone|iPad|iPod|IEMobile|Opera Mini|Mobile|Windows Phone/i.test(
+        navigator.userAgent,
+      ) ||
+      (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent))
+    );
+  }
+
+  function buildWhatsAppUrl(text) {
+    const cleanPhone = (INVITATION_CONFIG.telefonoWhatsApp || "").replace(
+      /\D/g,
+      "",
+    );
+    const encodedText = encodeURIComponent(text);
+    // api.whatsapp.com/send evita el salto extra de redirección de wa.me en WebViews móviles
+    return cleanPhone
+      ? `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodedText}`
+      : `https://api.whatsapp.com/send?text=${encodedText}`;
+  }
+
+  function openWhatsApp(waUrl) {
+    if (isMobileDevice()) {
+      // En móviles (Safari iOS, Android, WebViews de Facebook/Instagram/WhatsApp),
+      // window.open('_blank') suele ser bloqueado como pop-up. Navegar en la misma
+      // pestaña activa directamente la app de WhatsApp.
+      window.location.href = waUrl;
+      return;
+    }
+
+    // En escritorio intentamos abrir en nueva pestaña; si el navegador lo bloquea, redirigimos
+    const popup = window.open(waUrl, "_blank", "noopener,noreferrer");
+    if (!popup || popup.closed || typeof popup.closed === "undefined") {
+      window.location.href = waUrl;
+    }
+  }
+
+  function getSavedConfirmation() {
+    const raw = safeStorageGet(INVITATION_CONFIG.storageKey);
+    if (!raw) return null;
+    if (raw === "true") {
+      return { confirmed: true };
+    }
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.confirmed ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  // Limpiar claves antiguas si se configuró un "borrón y cuenta nueva"
+  if (Array.isArray(INVITATION_CONFIG.legacyStorageKeys)) {
+    INVITATION_CONFIG.legacyStorageKeys.forEach((oldKey) => {
+      if (oldKey && oldKey !== INVITATION_CONFIG.storageKey) {
+        safeStorageRemove(oldKey);
+      }
+    });
+  }
+
+  // Permitir reinicio manual por URL (?reset=1) o en modo Demo
+  if (
+    urlParams.get("reset") === "1" ||
+    (INVITATION_CONFIG.isDemo && INVITATION_CONFIG.clearStorageOnLoad)
+  ) {
+    safeStorageRemove(INVITATION_CONFIG.storageKey);
+  }
+
+  // Envolver los elementos originales del formulario para poder ocultarlos/mostrarlos
+  // sin destruir el DOM ni recargar la página (mantiene la música y evita volver al sobre)
+  let rsvpFormWrapper = null;
+  let rsvpConfirmedWrapper = null;
+
+  if (rsvpCardContainer) {
+    rsvpFormWrapper = document.createElement("div");
+    rsvpFormWrapper.dataset.rsvpForm = "true";
+    const spaceClasses = Array.from(rsvpCardContainer.classList).filter((cls) =>
+      cls.startsWith("space-y-"),
+    );
+    if (spaceClasses.length > 0) {
+      rsvpFormWrapper.classList.add(...spaceClasses);
+    } else {
+      rsvpFormWrapper.classList.add("space-y-5");
+    }
+
+    while (rsvpCardContainer.firstChild) {
+      rsvpFormWrapper.appendChild(rsvpCardContainer.firstChild);
+    }
+    rsvpCardContainer.appendChild(rsvpFormWrapper);
+
+    rsvpConfirmedWrapper = document.createElement("div");
+    rsvpConfirmedWrapper.dataset.rsvpConfirmed = "true";
+    rsvpConfirmedWrapper.classList.add("hidden");
+    rsvpConfirmedWrapper.hidden = true;
+    rsvpCardContainer.appendChild(rsvpConfirmedWrapper);
+  }
+
+  function mostrarFormularioRSVP() {
+    safeStorageRemove(INVITATION_CONFIG.storageKey);
+    if (rsvpConfirmedWrapper) {
+      rsvpConfirmedWrapper.classList.add("hidden");
+      rsvpConfirmedWrapper.hidden = true;
+      rsvpConfirmedWrapper.innerHTML = "";
+    }
+    if (rsvpFormWrapper) {
+      rsvpFormWrapper.classList.remove("hidden");
+      rsvpFormWrapper.hidden = false;
+    }
+    if (guestNameInput) {
+      guestNameInput.classList.remove("border-rose-500", "bg-rose-50/30");
+      if (guestNameError) guestNameError.classList.add("hidden");
+      guestNameInput.focus();
+    }
   }
 
   // Renderizar vista de confirmación si ya existe en localStorage
-  function renderAsistenciaYaConfirmada() {
-    if (!rsvpCardContainer) return;
+  function renderAsistenciaYaConfirmada(savedData = null) {
+    if (!rsvpCardContainer || !rsvpConfirmedWrapper) return;
 
-    const waDestino = INVITATION_CONFIG.telefonoWhatsApp
-      ? `https://wa.me/${INVITATION_CONFIG.telefonoWhatsApp}?text=${encodeURIComponent("Hola " + INVITATION_CONFIG.nombrePrincipal + ", deseo consultar o modificar los datos de mi confirmación.")}`
-      : `https://wa.me/?text=${encodeURIComponent("Hola " + INVITATION_CONFIG.nombrePrincipal + ", deseo consultar o modificar los datos de mi confirmación.")}`;
+    const data = savedData || getSavedConfirmation() || { confirmed: true };
+    const linkTargetAttr = isMobileDevice()
+      ? ""
+      : 'target="_blank" rel="noopener noreferrer"';
+
+    const waDestino = buildWhatsAppUrl(
+      `Hola ${INVITATION_CONFIG.nombrePrincipal}, deseo consultar o modificar los datos de mi confirmación.`,
+    );
+    const savedWaUrl = data.waUrl || "";
 
     // 1. Determinar texto de contacto según el tipo de evento (boda | xv | fiesta/graduacion)
     const identificadorEvento = (
@@ -336,45 +486,78 @@ document.addEventListener("DOMContentLoaded", () => {
           : "bg-wedding-bg hover:bg-gold/15 text-wedding-text border-wedding-border hover:border-gold";
     const claseIconoWa = esFondoOscuro ? "text-emerald-400" : "text-emerald-600";
 
-    // Contenido extra para demos
-    const demoRefreshBtn = INVITATION_CONFIG.isDemo
-      ? `<button onclick="localStorage.removeItem('${INVITATION_CONFIG.storageKey}'); location.reload();" class="text-[11px] ${colorAcento} hover:underline font-bold mt-1 cursor-pointer">↻ Probar formulario nuevamente (Modo Demo)</button>`
+    const mensajePrincipal = data.name
+      ? `Preparamos la confirmación de <strong>${escapeHtml(data.name)}</strong>. Asegúrate de haber presionado <strong>Enviar</strong> dentro de WhatsApp para completar tu registro.`
+      : `Tu confirmación para este evento ha sido preparada en este dispositivo. Asegúrate de haber presionado <strong>Enviar</strong> dentro de WhatsApp para completar tu registro.`;
+
+    const botonReenviarWa = savedWaUrl
+      ? `<a
+          href="${savedWaUrl}"
+          ${linkTargetAttr}
+          class="w-full py-3.5 px-5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-2xl text-sm font-bold inline-flex items-center justify-center gap-2 shadow-md transition-all"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Abrir WhatsApp para enviar
+        </a>`
       : "";
 
-    rsvpCardContainer.innerHTML = `
+    if (rsvpFormWrapper) {
+      rsvpFormWrapper.classList.add("hidden");
+      rsvpFormWrapper.hidden = true;
+    }
+
+    rsvpConfirmedWrapper.innerHTML = `
       <div class="text-center py-4 space-y-4">
         <div class="w-16 h-16 ${claseIcono} rounded-full flex items-center justify-center mx-auto border shadow-sm">
           <i data-lucide="check-check" class="w-8 h-8"></i>
         </div>
-        
+
         <div>
           <span class="text-xs uppercase tracking-widest ${colorAcento} font-mono font-bold block mb-1">Estado de Respuesta</span>
-          <h4 class="serif text-2xl sm:text-3xl italic ${claseTitulo} font-bold">¡Asistencia ya Registrada!</h4>
+          <h4 class="serif text-2xl sm:text-3xl italic ${claseTitulo} font-bold">¡Confirmación Lista!</h4>
         </div>
-        
+
         <p class="text-sm sm:text-base ${claseParrafo} leading-relaxed max-w-sm mx-auto">
-          Tu confirmación para este evento ya ha sido guardada previamente en este dispositivo.
+          ${mensajePrincipal}
         </p>
 
-        <div class="pt-3 border-t ${claseSeparador} flex flex-col items-center gap-3">
-          <p class="text-xs ${claseSubtexto}">¿Deseas modificar tus pases o cancelar?</p>
-          <a 
-            href="${waDestino}" 
-            target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 ${claseBoton} border rounded-full text-xs font-bold transition-all"
+        <div class="flex flex-col items-center gap-2.5 pt-1">
+          ${botonReenviarWa}
+          <button
+            type="button"
+            data-rsvp-reset
+            class="w-full py-3 px-5 ${claseBoton} border rounded-2xl text-xs font-bold inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+          >
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Volver al formulario o confirmar a alguien más
+          </button>
+        </div>
+
+        <div class="pt-3 border-t ${claseSeparador} flex flex-col items-center gap-2">
+          <p class="text-xs ${claseSubtexto}">¿Deseas modificar tus pases o tienes alguna duda?</p>
+          <a
+            href="${waDestino}"
+            ${linkTargetAttr}
+            class="inline-flex items-center justify-center gap-1.5 text-xs font-bold ${colorAcento} hover:underline"
           >
             <i data-lucide="message-circle" class="w-4 h-4 ${claseIconoWa}"></i> ${textoBotonContacto}
           </a>
-          ${demoRefreshBtn}
         </div>
       </div>
     `;
+    rsvpConfirmedWrapper.classList.remove("hidden");
+    rsvpConfirmedWrapper.hidden = false;
+
+    const resetBtn = rsvpConfirmedWrapper.querySelector("[data-rsvp-reset]");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", mostrarFormularioRSVP);
+    }
+
     if (window.lucide) lucide.createIcons();
   }
 
   // Comprobación inicial de localStorage
-  if (localStorage.getItem(INVITATION_CONFIG.storageKey) === "true") {
-    renderAsistenciaYaConfirmada();
+  const savedConfirmation = getSavedConfirmation();
+  if (savedConfirmation) {
+    renderAsistenciaYaConfirmada(savedConfirmation);
   }
 
   // Validación visual del nombre
@@ -392,8 +575,8 @@ document.addEventListener("DOMContentLoaded", () => {
     sendBtn.addEventListener("click", () => {
       const name = guestNameInput ? guestNameInput.value.trim() : "";
 
-      // Validación estricta
-      if (name.length < 3) {
+      // Validación del nombre
+      if (name.length < 2) {
         if (guestNameInput) {
           guestNameInput.classList.add("border-rose-500");
           guestNameInput.focus();
@@ -405,15 +588,19 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const isAttending =
-        document.getElementById("guestAttendance").value === "si";
+      const attendanceSelect = document.getElementById("guestAttendance");
+      const isAttending = attendanceSelect
+        ? attendanceSelect.value === "si"
+        : true;
 
       // Obtener el número de pases si el feature está activo y el usuario asiste
+      const ticketsSelect = document.getElementById("guestTickets");
       const ticketsCount =
         featurePases &&
         !featurePases.classList.contains("hidden") &&
-        isAttending
-          ? document.getElementById("guestTickets").value
+        isAttending &&
+        ticketsSelect
+          ? ticketsSelect.value
           : isAttending
             ? "1"
             : "0";
@@ -429,15 +616,13 @@ document.addEventListener("DOMContentLoaded", () => {
         fetch(INVITATION_CONFIG.sheetScriptUrl, {
           method: "POST",
           mode: "no-cors",
+          keepalive: true,
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         }).catch((err) => console.log("Registro Sheets en cola:", err));
       }
 
-      // 2. Marcar localmente para no repetir
-      localStorage.setItem(INVITATION_CONFIG.storageKey, "true");
-
-      // 3. Preparar texto y abrir WhatsApp
+      // 2. Preparar mensaje y URL de WhatsApp
       const attendanceText = isAttending
         ? "¡Confirmo que sí asistiré con gusto! 🎉"
         : "Lamentablemente no podré asistir, les envío mis mejores deseos.";
@@ -450,15 +635,27 @@ document.addEventListener("DOMContentLoaded", () => {
           : "";
 
       const message = `¡Hola ${INVITATION_CONFIG.nombrePrincipal}! Soy ${name}. ${attendanceText}${ticketsText}.`;
+      const waUrl = buildWhatsAppUrl(message);
 
-      const waUrl = INVITATION_CONFIG.telefonoWhatsApp
-        ? `https://wa.me/${INVITATION_CONFIG.telefonoWhatsApp}?text=${encodeURIComponent(message)}`
-        : `https://wa.me/?text=${encodeURIComponent(message)}`;
+      // 3. Guardar localmente el estado junto con el enlace de reenvío
+      const confirmationData = {
+        confirmed: true,
+        name,
+        isAttending,
+        ticketsCount,
+        waUrl,
+        timestamp: Date.now(),
+      };
+      safeStorageSet(
+        INVITATION_CONFIG.storageKey,
+        JSON.stringify(confirmationData),
+      );
 
-      window.open(waUrl, "_blank", "noopener,noreferrer");
+      // 4. Actualizar la UI ANTES de navegar para que al regresar esté lista
+      renderAsistenciaYaConfirmada(confirmationData);
 
-      // 4. Cambiar UI
-      renderAsistenciaYaConfirmada();
+      // 5. Abrir WhatsApp de forma segura en móviles y escritorio
+      openWhatsApp(waUrl);
     });
   }
 });

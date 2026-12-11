@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INDIIN — Formulario de Datos · Paquete Signature VIP</title>
+
+  <!-- Google Fonts (misma identidad tipográfica que index.html, con fallback local elegante) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --ink: #181613;
+      --ink-soft: #4e4941;
+      --muted: #7c7569;
+      --placeholder: #948c7f;
+      --gold: #b8922e;
+      --gold-bright: #d4af37;
+      --gold-dark: #8f6f1f;
+      --gold-tint: #fbf7ed;
+      --cream: #f6f1e6;
+      --border: #dfd6c3;
+      --border-strong: #c8b68c;
+      --obsidian: #11100e;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: letter;
+      margin: 14mm 15mm 18mm 15mm;
+    }
+
+    html,
+    body {
+      background: #f0ece4;
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", "Segoe UI", Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.42;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .document {
+      width: 100%;
+      max-width: 816px;
+      margin: 24px auto;
+      background: var(--white);
+      padding: 28px 34px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.12);
+    }
+
+    @media print {
+      html,
+      body {
+        background: var(--white);
+      }
+
+      .document {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* =========================================
+       ENCABEZADO DE MARCA INDIIN
+       ========================================= */
+    .hero-banner {
+      background: linear-gradient(180deg, #161411 0%, #0d0c0a 100%);
+      color: #f4ebd9;
+      text-align: center;
+      padding: 18px 22px 16px;
+      border-top: 3.5px solid var(--gold-bright);
+      border-bottom: 3.5px solid var(--gold-bright);
+      border-radius: 4px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .brand-mark {
+      font-family: "Cormorant Garamond", "Palatino Linotype", Georgia, Cambria, serif;
+      font-size: 25pt;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #ffffff;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .brand-mark .star {
+      color: var(--gold-bright);
+      font-size: 16pt;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+
+    .doc-subtitle {
+      font-size: 10.2pt;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 7px;
+    }
+
+    .package-summary {
+      font-size: 7.9pt;
+      color: #ded6c6;
+      line-height: 1.45;
+      max-width: 96%;
+      margin: 0 auto;
+    }
+
+    .package-summary strong {
+      color: #f6e7b8;
+      font-weight: 600;
+    }
+
+    .intro-note {
+      font-size: 8.6pt;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      background: var(--gold-tint);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* =========================================
+       SECCIONES Y TÍTULOS
+       ========================================= */
+    .section {
+      margin-bottom: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .section.allow-break {
+      break-inside: auto;
+      page-break-inside: auto;
+    }
+
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      border-bottom: 1.8px solid var(--gold);
+      padding-bottom: 4px;
+      margin-bottom: 7px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .section-num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: var(--gold-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .section-divider {
+      color: var(--gold);
+      font-weight: 400;
+      font-size: 11pt;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", "Palatino Linotype", Georgia, Cambria, serif;
+      font-size: 12pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    .vip-pill {
+      margin-left: auto;
+      font-size: 6.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+      background: #f5ebd1;
+      border: 1px solid var(--border-strong);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .opt-pill {
+      margin-left: auto;
+      font-size: 6.8pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: #f3f0ea;
+      border: 1px solid var(--border);
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .section-lead {
+      font-size: 8.2pt;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin-bottom: 7px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .subsection {
+      margin-top: 7px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .subsection-title {
+      font-size: 8.6pt;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .subsection-title::before {
+      content: "▸";
+      color: var(--gold);
+      font-size: 9pt;
+    }
+
+    .subsection-title span.sub-note {
+      font-weight: 500;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 7.9pt;
+    }
+
+    /* =========================================
+       TABLAS DE FORMULARIO
+       ========================================= */
+    table.form-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 8.6pt;
+    }
+
+    table.form-table th,
+    table.form-table td {
+      border: 1px solid var(--border);
+      padding: 4.9px 9px;
+      vertical-align: middle;
+    }
+
+    table.form-table td.label-cell {
+      width: 34%;
+      background: var(--cream);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    table.form-table td.label-cell .field-hint {
+      display: block;
+      font-weight: 400;
+      font-size: 7.3pt;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    table.form-table td.value-cell {
+      width: 66%;
+      background: var(--white);
+      color: var(--placeholder);
+      font-style: italic;
+      font-size: 8.2pt;
+    }
+
+    table.form-table td.value-cell.tall {
+      height: 31px;
+      vertical-align: top;
+    }
+
+    table.form-table td.value-cell .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 11px;
+      color: var(--ink-soft);
+      font-style: normal;
+      font-size: 8pt;
+    }
+
+    table.form-table td.value-cell .check-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .checkbox-box {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border: 1.2px solid var(--gold-dark);
+      border-radius: 1.5px;
+      background: var(--white);
+      flex-shrink: 0;
+    }
+
+    .sub-placeholder {
+      display: block;
+      margin-top: 4px;
+      color: var(--placeholder);
+      font-style: italic;
+      font-size: 7.8pt;
+    }
+
+    /* Tablas con encabezado oscuro (Padrinos / Itinerario) */
+    table.grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 8.4pt;
+    }
+
+    table.grid-table thead th {
+      background: var(--obsidian);
+      color: var(--gold-bright);
+      font-weight: 700;
+      text-align: left;
+      padding: 6.5px 9px;
+      border: 1px solid var(--obsidian);
+      font-size: 8.2pt;
+      letter-spacing: 0.02em;
+    }
+
+    table.grid-table tbody td {
+      border: 1px solid var(--border);
+      padding: 6.2px 9px;
+      height: 25px;
+      vertical-align: middle;
+    }
+
+    table.grid-table tbody tr:nth-child(even) td {
+      background: #fcfaf6;
+    }
+
+    table.grid-table tbody td.role-col {
+      background: var(--cream);
+      color: var(--placeholder);
+      font-style: italic;
+      font-size: 8pt;
+    }
+
+    table.grid-table tbody td.placeholder-col {
+      color: var(--placeholder);
+      font-style: italic;
+      font-size: 8pt;
+    }
+
+    /* Caja de carta extendida (siempre unida a su título) */
+    .letter-block {
+      margin-top: 7px;
+      border: 1.2px solid var(--border-strong);
+      border-radius: 4px;
+      overflow: hidden;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .letter-block-header {
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 10px;
+      font-weight: 700;
+      font-size: 8.5pt;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .letter-block-header span.hint {
+      font-weight: 400;
+      font-size: 7.6pt;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .letter-block-body {
+      min-height: 112px;
+      padding: 9px 11px;
+      background: var(--white);
+      color: var(--placeholder);
+      font-style: italic;
+      font-size: 8.1pt;
+    }
+
+    /* Caja destacada de envío por correo (Música y Álbum) */
+    .email-callout {
+      margin-bottom: 6px;
+      padding: 7.5px 11px;
+      background: linear-gradient(90deg, #161411 0%, #221d14 100%);
+      border: 1.2px solid var(--gold);
+      border-radius: 5px;
+      color: #f4ebd9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .email-callout-left {
+      font-size: 8.1pt;
+      line-height: 1.4;
+    }
+
+    .email-callout-left strong {
+      color: var(--gold-bright);
+      display: block;
+      font-size: 8.5pt;
+      letter-spacing: 0.03em;
+      margin-bottom: 1px;
+    }
+
+    .email-badge {
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--gold-bright);
+      color: #fff8e6;
+      font-family: "Consolas", "Courier New", monospace;
+      font-weight: 700;
+      font-size: 9.2pt;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+
+    /* Nota informativa de cierre */
+    .closing-checklist {
+      margin-top: 8px;
+      padding: 7.5px 11px;
+      background: var(--gold-tint);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-size: 7.8pt;
+      color: var(--ink-soft);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .closing-checklist strong {
+      color: var(--gold-dark);
+      display: block;
+      margin-bottom: 3px;
+      font-size: 8.3pt;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .closing-checklist ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 14px;
+    }
+
+    .closing-checklist li::before {
+      content: "✦ ";
+      color: var(--gold);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="document">
+
+    <!-- ========================================== -->
+    <!-- ENCABEZADO OFICIAL INDIIN SIGNATURE VIP    -->
+    <!-- ========================================== -->
+    <header class="hero-banner">
+      <div class="brand-mark">INDIIN<span class="star">✦</span></div>
+      <div class="doc-subtitle">Formulario de Datos — Paquete Signature VIP</div>
+      <div class="package-summary">
+        <strong>Incluye:</strong> Sobre virtual con música • Carta extendida con firma • Boletos y enlaces personalizados por invitado •
+        Registro automático en Google Sheets • Padres y Padrinos • Itinerario cronológico • Hospedaje recomendado •
+        Aviso Solo Adultos (opcional) • Portada + hasta 10 fotos en alta resolución • Privacidad No-Index • <strong>Hasta 6 meses online</strong>
+      </div>
+    </header>
+
+    <p class="intro-note">
+      ¡Bienvenido a la experiencia All-Inclusive de INDIIN! Completa únicamente los campos que apliquen a tu celebración
+      (Boda, XV Años, Graduación o Fiesta) revisando ortografía, acentos y horarios exactamente como deseas que aparezcan en tu invitación VIP.
+    </p>
+
+    <!-- ========================================== -->
+    <!-- 01 | DATOS PRINCIPALES DEL EVENTO          -->
+    <!-- ========================================== -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <span class="section-divider">|</span>
+        <h2 class="section-title">Datos Principales del Evento</h2>
+      </div>
+
+      <table class="form-table">
+        <tr>
+          <td class="label-cell">Tipo de Evento</td>
+          <td class="value-cell">
+            <div class="check-row">
+              <span class="check-item"><span class="checkbox-box"></span> Boda / Aniversario</span>
+              <span class="check-item"><span class="checkbox-box"></span> XV Años / Cumpleaños</span>
+              <span class="check-item"><span class="checkbox-box"></span> Graduación / Fiesta</span>
+              <span class="check-item"><span class="checkbox-box"></span> Otro: ____________</span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="label-cell">Nombre(s) Principal(es)</td>
+          <td class="value-cell">Ej. Sofía &amp; Mateo &nbsp;/&nbsp; Valentina &nbsp;/&nbsp; Gala de Graduación Generación 2022–2026</td>
+        </tr>
+        <tr>
+          <td class="label-cell">
+            Iniciales o Sello del Sobre
+            <span class="field-hint">Para el botón táctil de apertura</span>
+          </td>
+          <td class="value-cell">Ej. S &amp; M (Boda) &nbsp;/&nbsp; Corona + Iniciales B A (XV Años) &nbsp;/&nbsp; Ícono Gala 2026 (Graduación)</td>
+        </tr>
+        <tr>
+          <td class="label-cell">Subtítulo o Frase de Portada</td>
+          <td class="value-cell">Ej. "Nuestra Boda" + frase corta &nbsp;/&nbsp; "The Neon-Gold Celebration" &nbsp;/&nbsp; Facultad o carrera (Opcional)</td>
+        </tr>
+        <tr>
+          <td class="label-cell">Fecha Exacta del Evento</td>
+          <td class="value-cell">Día de la semana, día, mes y año (Ej. Sábado, 24 de Octubre de 2026)</td>
+        </tr>
+        <tr>
+          <td class="label-cell">
+            Hora de Inicio (Temporizador)
+            <span class="field-hint">Para la cuenta regresiva en vivo</span>
+          </td>
+          <td class="value-cell">Hora exacta de inicio de la ceremonia o recepción (Ej. 17:00 hrs / 5:00 PM)</td>
+        </tr>
+        <tr>
+          <td class="label-cell">Ciudad y Estado</td>
+          <td class="value-cell">Ej. Tuxtla Gutiérrez, Chiapas</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 02 | CONTROL DE PASES VIP Y CONFIRMACIÓN   -->
+    <!-- ========================================== -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <span class="section-divider">|</span>
+        <h2 class="section-title">Control de Pases VIP, WhatsApp y Google Sheets</h2>
+        <span class="vip-pill">Exclusivo VIP</span>
+      </div>
+
+      <table class="form-table">
+        <tr>
+          <td class="label-cell">
+            WhatsApp para Confirmaciones
+            <span class="field-hint">Donde llegarán los mensajes RSVP</span>
+          </td>
+          <td class="value-cell">Número a 10 dígitos (indicar código de país si es fuera de México, Ej. +52 961...)</td>
+        </tr>
+        <tr>
+          <td class="label-cell">Fecha Límite de Confirmación</td>
+          <td class="value-cell">Fecha máxima que se mostrará en la invitación para apartar lugares (Ej. 30 de Septiembre de 2026)</td>
+        </tr>
+        <tr>
+          <td class="label-cell">
+            Correo Gmail (Google Sheets)
+            <span class="field-hint">Registro automático en tiempo real</span>
+          </td>
+          <td class="value-cell">Escribe tu correo @gmail.com para compartirte acceso en vivo a tu tabla de confirmaciones</td>
+        </tr>
+        <tr>
+          <td class="label-cell">
+            Modalidad de Boletos y Pases
+            <span class="field-hint">Asignación de lugares por invitado</span>
+          </td>
+          <td class="value-cell">
+            <div class="check-row">
+              <span class="check-item"><span class="checkbox-box"></span> Enlaces personalizados por invitado/familia (Recomendado VIP)</span>
+              <span class="check-item"><span class="checkbox-box"></span> Enlace general con tope estándar: ___ pases</span>
+            </div>
+            <span class="sub-placeholder">
+              Si eliges enlaces personalizados, puedes enviar tu lista de invitados (Nombre o Familia + número de pases) a <strong>in.di.in26@gmail.com</strong> o por WhatsApp.
+            </span>
+          </td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PÁGINA 2: CARTA EXTENDIDA, PADRES/PADRINOS -->
+    <!-- ========================================== -->
+    <div class="page-break"></div>
+
+    <!-- ========================================== -->
+    <!-- 03 | CARTA EXTENDIDA VIP                   -->
+    <!-- ========================================== -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <span class="section-divider">|</span>
+        <h2 class="section-title">Mensaje de los Novios / Festejada / Graduados</h2>
+        <span class="vip-pill">Carta Extendida VIP</span>
+      </div>
+      <p class="section-lead">
+        Tu paquete Signature VIP incluye una carta de bienvenida completa con título personalizado y firma digital. Redáctala aquí exactamente como quieres que tus invitados la lean.
+      </p>
+
+      <table class="form-table">
+        <tr>
+          <td class="label-cell">Título de la Carta / Mensaje</td>
+          <td class="value-cell">Ej. "Bienvenidos a Nuestro Gran Día" &nbsp;/&nbsp; "A Mi Querida Familia y Amigos" &nbsp;/&nbsp; "Brindis por Nuestra Meta Cumplida"</td>
+        </tr>
+      </table>
+
+      <div class="letter-block">
+        <div class="letter-block-header">
+          <span>Carta de Bienvenida / Dedicatoria Extendida (Cuerpo del Mensaje)</span>
+          <span class="hint">3 a 6 renglones recomendados</span>
+        </div>
+        <div class="letter-block-body">
+          Escribe aquí tu carta de agradecimiento, historia breve o mensaje especial para tus invitados...
+        </div>
+      </div>
+
+      <table class="form-table" style="margin-top: 6px;">
+        <tr>
+          <td class="label-cell">Firma Digital al Pie</td>
+          <td class="value-cell">Ej. "— Con todo nuestro cariño, Sofía &amp; Mateo" &nbsp;/&nbsp; "— Con cariño, Valentina" &nbsp;/&nbsp; "— Generación 2022–2026"</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 04 | PADRES Y CORTE DE HONOR / PADRINOS    -->
+    <!-- ========================================== -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <span class="section-divider">|</span>
+        <h2 class="section-title">Nuestros Padres y Corte de Honor / Padrinos</h2>
+        <span class="opt-pill">Bodas y XV Años (Opcional)</span>
+      </div>
+      <p class="section-lead">
+        Completa los nombres de padres y padrinos según tu celebración. Si tu evento es Graduación o Fiesta y no aplica esta sección, puedes dejarla en blanco.
+      </p>
+
+      <table class="form-table">
+        <tr>
+          <td class="label-cell">Padres de la Novia / Festejada</td>
+          <td class="value-cell">Nombre completo de mamá y papá</td>
+        </tr>
+        <tr>
+          <td class="label-cell">Padres del Novio (Solo Bodas)</td>
+          <td class="value-cell">Nombre completo de mamá y papá (dejar en blanco en XV Años)</td>
+        </tr>
+        <tr>
+          <td class="label-cell">Dedicatoria / Bendición de Padres</td>
+          <td class="value-cell">Frase corta de agradecimiento para esta sección (Opcional — Ej. "Gracias por darme la vida y hacer este sueño realidad.")</td>
+        </tr>
+      </table>
+
+      <div class="subsection">
+        <div class="subsection-title">
+          Corte de Honor / Padrinos Principales <span class="sub-note">(Exclusivo VIP — edita o agrega los roles que necesites)</span>
+        </div>
+        <table class="grid-table">
+          <thead>
+            <tr>
+              <th style="width: 38%;">Rol / Cargo (Ej. Velación, Vestido, Brindis...)</th>
+              <th style="width: 62%;">Nombre(s) Completo(s) de los Padrinos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="role-col">Ej. Padrinos de Velación / Vestido:</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="role-col">Ej. Padrinos de Anillos / Brindis:</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="role-col">Ej. Padrinos de Arras / Cojín:</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="role-col">Ej. Padrinos de Lazo / Regalo Sorpresa:</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="role-col">Ej. Padrinos de Ramo / Muñeca (Opcional):</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="role-col">Otro rol (Opcional):</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PÁGINA 3: LOCACIONES E ITINERARIO          -->
+    <!-- ========================================== -->
+    <div class="page-break"></div>
+
+    <!-- ========================================== -->
+    <!-- 05 | LOCACIONES Y HORARIOS (GOOGLE MAPS)   -->
+    <!-- ========================================== -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <span class="section-divider">|</span>
+        <h2 class="section-title">Locaciones y Horarios (Botón Directo a Google Maps)</h2>
+      </div>
+      <p class="section-lead">
+        Tu invitación incluye botón interactivo directo a Google Maps para cada ubicación. Comparte el enlace exacto desde Google Maps para asegurar la ruta correcta.
+      </p>
+
+      <div class="subsection" style="margin-top: 4px;">
+        <div class="subsection-title">
+          Ceremonia <span class="sub-note">(Religiosa o Civil — omitir si el evento es solo recepción)</span>
+        </div>
+        <table class="form-table">
+          <tr>
+            <td class="label-cell">Nombre del Lugar</td>
+            <td class="value-cell">Ej. Catedral de San Marcos / Capilla San Agustín / Registro Civil</td>
+          </tr>
+          <tr>
+            <td class="label-cell">Hora de Inicio</td>
+            <td class="value-cell">Ej. 17:00 hrs (5:00 PM)</td>
+          </tr>
+          <tr>
+            <td class="label-cell">Dirección Exacta</td>
+            <td class="value-cell">Calle, número, colonia, código postal y referencias</td>
+          </tr>
+          <tr>
+            <td class="label-cell">Enlace de Google Maps</td>
+            <td class="value-cell">Pega aquí el enlace exacto de Google Maps (https://maps.app.goo.gl/...)</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">Recepción / Fiesta</div>
+        <table class="form-table">
+          <tr>
+            <td class="label-cell">Nombre del Salón o Jardín</td>
+            <td class="value-cell">Ej. Hacienda San José / Salón Terrazas Sky Garden / Poliforum</td>
+          </tr>
+          <tr>
+            <td class="label-cell">Hora de Inicio</td>
+            <td class="value-cell">Ej. 19:30 hrs (7:30 PM)</td>
+          </tr>
+          <tr>
+            <td class="label-cell">Dirección Exacta</td>
+            <td class="value-cell">Calle, número, colonia, puerta de acceso o referencias</td>
+          </tr>
+          <tr>
+            <td class="label-cell">Enlace de Google Maps</td>
+            <td class="value-cell">Pega aquí el enlace exacto de Google Maps (https://maps.app.goo.gl/...)</td>
+          </tr>
+          <tr>
+            <td class="label-cell">Estacionamiento / Valet Parking</td>
+            <td class="value-cell">Opcional — Ej. Con estacionamiento propio / Valet Parking sin costo en entrada principal</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 06 | ITINERARIO / CRONOGRAMA VIP           -->
+    <!-- ========================================== -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <span class="section-divider">|</span>
+        <h2 class="section-title">Itinerario / Cronograma del Evento</h2>
+        <span class="vip-pill">Exclusivo VIP</span>
+      </div>
+      <p class="section-lead">
+        Indica en orden cronológico los momentos clave de tu celebración para mostrarlos como una línea de tiempo elegante con íconos en tu invitación.
+      </p>
+
+      <table class="grid-table">
+        <thead>
+          <tr>
+            <th style="width: 20%;">Hora</th>
+            <th style="width: 48%;">Momento / Actividad</th>
+            <th style="width: 32%;">Detalle Breve (Opcional)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="role-col">Ej. 17:00 hrs</td>
+            <td class="placeholder-col">Ej. Ceremonia Religiosa / Misa</td>
+            <td class="placeholder-col">Ej. Parroquia / Capilla</td>
+          </tr>
+          <tr>
+            <td class="role-col">Ej. 19:30 hrs</td>
+            <td class="placeholder-col">Ej. Recepción y Cóctel de Bienvenida</td>
+            <td class="placeholder-col">Ej. Alfombra roja y bebidas</td>
+          </tr>
+          <tr>
+            <td class="role-col">Ej. 20:30 hrs</td>
+            <td class="placeholder-col">Ej. Entrada, Vals y Brindis de Honor</td>
+            <td class="placeholder-col"></td>
+          </tr>
+          <tr>
+            <td class="role-col">Ej. 21:30 hrs</td>
+            <td class="placeholder-col">Ej. Cena / Banquete de Gala</td>
+            <td class="placeholder-col">Ej. Menú de 3 tiempos</td>
+          </tr>
+          <tr>
+            <td class="role-col">Ej. 22:30 hrs</td>
+            <td class="placeholder-col">Ej. Apertura de Pista / DJ Set / Banda</td>
+            <td class="placeholder-col"></td>
+          </tr>
+          <tr>
+            <td class="role-col">Otro horario:</td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PÁGINA 4: VESTIMENTA, REGALOS Y MEDIA VIP  -->
+    <!-- ========================================== -->
+    <div class="page-break"></div>
+
+    <!-- ========================================== -->
+    <!-- 07 | VESTIMENTA, NIÑOS, HOSPEDAJE, REGALOS -->
+    <!-- ========================================== -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <span class="section-divider">|</span>
+        <h2 class="section-title">Vestimenta, Política de Niños, Hospedaje y Regalos</h2>
+      </div>
+
+      <div class="subsection" style="margin-top: 4px;">
+        <div class="subsection-title">Código de Vestimenta y Política de Niños</div>
+        <table class="form-table">
+          <tr>
+            <td class="label-cell">Código de Vestimenta</td>
+            <td class="value-cell">Ej. Etiqueta Rigurosa / Black Tie / Formal / Elegante de Noche (indicar detalle Damas/Caballeros si deseas)</td>
+          </tr>
+          <tr>
+            <td class="label-cell">
+              Paleta Sugerida para Invitados
+              <span class="field-hint">Se muestra como guía visual (Opcional)</span>
+            </td>
+            <td class="value-cell">Ej. Azul noche, negro, mocaccino, pizarra, marino (dejar en blanco si es libre)</td>
+          </tr>
+          <tr>
+            <td class="label-cell">Colores Reservados / Evitar</td>
+            <td class="value-cell">Ej. Blanco y crema reservados para la novia &nbsp;/&nbsp; Palo de rosa o celeste reservado para la festejada</td>
+          </tr>
+          <tr>
+            <td class="label-cell">
+              Política de Niños
+              <span class="field-hint">Módulo cordial Solo Adultos (VIP)</span>
+            </td>
+            <td class="value-cell">
+              <div class="check-row">
+                <span class="check-item"><span class="checkbox-box"></span> Evento Familiar (Niños bienvenidos)</span>
+                <span class="check-item"><span class="checkbox-box"></span> Solo Adultos (Activar aviso cordial VIP)</span>
+              </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">
+          Hospedaje Recomendado <span class="sub-note">(Exclusivo VIP — Opcional para invitados foráneos)</span>
+        </div>
+        <table class="form-table">
+          <tr>
+            <td class="label-cell">Hotel(es) Recomendado(s)</td>
+            <td class="value-cell tall">Nombre del hotel, distancia o referencia al salón (Ej. "A 10 min de la Hacienda"), código de tarifa convenio y enlace si aplica</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <div class="subsection-title">
+          Mesa de Regalos <span class="sub-note">(Opcional — omitir en Graduaciones o Fiestas si no aplica)</span>
+        </div>
+        <table class="form-table">
+          <tr>
+            <td class="label-cell">Tiendas / Wishlist</td>
+            <td class="value-cell">Ej. Liverpool (Número de Evento + enlace) &nbsp;/&nbsp; Amazon Wishlist (enlace) &nbsp;/&nbsp; Palacio de Hierro</td>
+          </tr>
+          <tr>
+            <td class="label-cell">Lluvia de Sobres</td>
+            <td class="value-cell">
+              <div class="check-row">
+                <span class="check-item"><span class="checkbox-box"></span> Sí, habrá caja o baúl de sobres en recepción</span>
+                <span class="check-item"><span class="checkbox-box"></span> No aplica</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="label-cell">
+              Transferencia Bancaria
+              <span class="field-hint">Incluye botón "Copiar CLABE"</span>
+            </td>
+            <td class="value-cell">Opcional — Indicar Banco, Nombre del Titular y CLABE Interbancaria (18 dígitos)</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 08 | MÚSICA, ÁLBUM FOTOGRÁFICO Y ESTILO    -->
+    <!-- ========================================== -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">08</span>
+        <span class="section-divider">|</span>
+        <h2 class="section-title">Música, Álbum Fotográfico VIP y Estilo Visual</h2>
+        <span class="vip-pill">Portada + Hasta 10 Fotos</span>
+      </div>
+      <p class="section-lead">
+        Tu paquete Signature VIP incluye música de fondo con reproductor interactivo, 1 fotografía de portada y galería extendida de hasta 10 fotografías en alta resolución.
+      </p>
+
+      <!-- CAJA DESTACADA DE CORREO ELECTRÓNICO -->
+      <div class="email-callout">
+        <div class="email-callout-left">
+          <strong>ENVÍO DE FOTOGRAFÍAS Y/O AUDIO POR CORREO ELECTRÓNICO</strong>
+          Si prefieres enviarnos tus fotos en alta resolución (sin compresión de WhatsApp) o tu canción en MP3 por correo, envíalos indicando en el asunto el nombre de tu evento a:
+        </div>
+        <div class="email-badge">in.di.in26@gmail.com</div>
+      </div>
+
+      <table class="form-table">
+        <tr>
+          <td class="label-cell">
+            Canción de Fondo
+            <span class="field-hint">Suena al abrir el sobre virtual</span>
+          </td>
+          <td class="value-cell tall">
+            Nombre exacto de la canción, artista y enlace de YouTube o Spotify de la versión deseada (o indica si envías el archivo MP3 al correo <strong>in.di.in26@gmail.com</strong>). Opcional: indica si deseas que inicie desde algún segundo específico.
+          </td>
+        </tr>
+        <tr>
+          <td class="label-cell">
+            Medio de Envío de Fotos
+            <span class="field-hint">Sin compresión para máxima nitidez</span>
+          </td>
+          <td class="value-cell">
+            <div class="check-row">
+              <span class="check-item"><span class="checkbox-box"></span> Correo a <strong>in.di.in26@gmail.com</strong></span>
+              <span class="check-item"><span class="checkbox-box"></span> Google Drive</span>
+              <span class="check-item"><span class="checkbox-box"></span> WeTransfer</span>
+              <span class="check-item"><span class="checkbox-box"></span> WhatsApp (Documento)</span>
+            </div>
+            <span class="sub-placeholder">Si usas Google Drive o WeTransfer, pega aquí el enlace de la carpeta:</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="label-cell">
+            Foto de Portada y Orden del Álbum
+            <span class="field-hint">1 Portada + hasta 10 fotos galería</span>
+          </td>
+          <td class="value-cell tall">
+            Indica el nombre o número del archivo que será la <strong>PORTADA PRINCIPAL</strong> y si deseas un orden específico para las fotos de la galería:
+          </td>
+        </tr>
+        <tr>
+          <td class="label-cell">
+            Estilo y Paleta de la Invitación
+            <span class="field-hint">Apariencia visual de tu web</span>
+          </td>
+          <td class="value-cell tall">
+            Indica el estilo deseado (Ej. Claro Crema/Dorado, Oscuro Negro/Oro, Rose Gold, tonos cálidos o paleta personalizada de tu evento):
+          </td>
+        </tr>
+        <tr>
+          <td class="label-cell">Notas o Peticiones Especiales</td>
+          <td class="value-cell tall">
+            Cualquier detalle adicional, mención especial, frase personalizada o indicación que quieras agregar a tu invitación VIP:
+          </td>
+        </tr>
+      </table>
+
+      <div class="closing-checklist">
+        <strong>Antes de enviar tu formulario, verifica que incluyas:</strong>
+        <ul>
+          <li>Ortografía exacta de nombres, padres y padrinos</li>
+          <li>Enlaces directos de Google Maps probados</li>
+          <li>Correo Gmail para tu hoja de Google Sheets en vivo</li>
+          <li>WhatsApp correcto para recibir confirmaciones</li>
+          <li>Canción elegida (enlace o MP3 a in.di.in26@gmail.com)</li>
+          <li>Fotos sin compresión indicando cuál es la Portada</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
