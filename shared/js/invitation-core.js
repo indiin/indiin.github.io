@@ -326,6 +326,19 @@ document.addEventListener("DOMContentLoaded", () => {
     (INVITATION_CONFIG.isDemo && INVITATION_CONFIG.clearStorageOnLoad)
   ) {
     safeStorageRemove(INVITATION_CONFIG.storageKey);
+    // Limpiar ?reset=1 de la URL tras aplicarlo para que al volver de WhatsApp
+    // o recargar la página no vuelva a borrar la nueva confirmación.
+    if (
+      urlParams.get("reset") === "1" &&
+      window.history &&
+      window.history.replaceState
+    ) {
+      const cleanParams = new URLSearchParams(window.location.search);
+      cleanParams.delete("reset");
+      const cleanQuery = cleanParams.toString();
+      const cleanUrl = `${window.location.pathname}${cleanQuery ? `?${cleanQuery}` : ""}${window.location.hash}`;
+      window.history.replaceState({}, "", cleanUrl);
+    }
   }
 
   // Envolver los elementos originales del formulario para poder ocultarlos/mostrarlos
