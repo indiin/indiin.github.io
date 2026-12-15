@@ -21,9 +21,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const pasesMaximos = !isNaN(rawPases) && rawPases > 0 ? rawPases : 2;
 
   const rawInvitado = urlParams.get("invitado") || "";
-  const nombreInvitadoURL = decodeURIComponent(
-    rawInvitado.replace(/\+/g, " "),
-  ).trim();
+  let nombreInvitadoURL = rawInvitado.replace(/\+/g, " ").trim();
+  try {
+    nombreInvitadoURL = decodeURIComponent(nombreInvitadoURL).trim();
+  } catch {
+    // Mantener valor ya decodificado por URLSearchParams si contiene '%' literal
+  }
 
   // Variables para referenciar elementos del DOM
   const planBadge = document.getElementById("planBadge");
@@ -290,11 +293,18 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // En escritorio intentamos abrir en nueva pestaña; si el navegador lo bloquea, redirigimos
-    const popup = window.open(waUrl, "_blank", "noopener,noreferrer");
-    if (!popup || popup.closed || typeof popup.closed === "undefined") {
-      window.location.href = waUrl;
+    // En escritorio abrimos en nueva pestaña (sin 'noopener' en features porque
+    // el estándar hace que window.open retorne null aunque sí abra la pestaña).
+    const popup = window.open(waUrl, "_blank");
+    if (popup && !popup.closed) {
+      try {
+        popup.opener = null;
+      } catch {
+        // Ignorar restricciones de origen
+      }
+      return;
     }
+    window.location.href = waUrl;
   }
 
   function getSavedConfirmation() {
@@ -583,6 +593,20 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Mostrar u ocultar selector de pases según si el invitado asistirá (solo modo VIP)
+  const attendanceSelectInit = document.getElementById("guestAttendance");
+  if (attendanceSelectInit && featurePases && planActivo !== "esencial") {
+    const syncPasesVisibility = () => {
+      if (attendanceSelectInit.value === "no") {
+        featurePases.classList.add("hidden");
+      } else {
+        featurePases.classList.remove("hidden");
+      }
+    };
+    attendanceSelectInit.addEventListener("change", syncPasesVisibility);
+    syncPasesVisibility();
+  }
+
   // Acción de Confirmar
   if (sendBtn) {
     sendBtn.addEventListener("click", () => {
@@ -618,21 +642,38 @@ document.addEventListener("DOMContentLoaded", () => {
             ? "1"
             : "0";
 
-      // 1. Envío silencioso a Google Sheets (Si hay Webhook configurado)
+      // 1. Envío silencioso a Google Sheets (sendBeacon sobrevive a la redirección móvil a WhatsApp)
       if (INVITATION_CONFIG.sheetScriptUrl) {
-        const payload = {
+        const payloadStr = JSON.stringify({
           nombre: name,
           asistencia: isAttending ? "si" : "no",
           pases: ticketsCount,
-        };
+        });
 
-        fetch(INVITATION_CONFIG.sheetScriptUrl, {
-          method: "POST",
-          mode: "no-cors",
-          keepalive: true,
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        }).catch((err) => console.log("Registro Sheets en cola:", err));
+        let beaconSent = false;
+        if (typeof navigator.sendBeacon === "function") {
+          try {
+            const blob = new Blob([payloadStr], {
+              type: "text/plain;charset=UTF-8",
+            });
+            beaconSent = navigator.sendBeacon(
+              INVITATION_CONFIG.sheetScriptUrl,
+              blob,
+            );
+          } catch {
+            beaconSent = false;
+          }
+        }
+
+        if (!beaconSent) {
+          fetch(INVITATION_CONFIG.sheetScriptUrl, {
+            method: "POST",
+            mode: "no-cors",
+            keepalive: true,
+            headers: { "Content-Type": "text/plain;charset=UTF-8" },
+            body: payloadStr,
+          }).catch((err) => console.log("Registro Sheets en cola:", err));
+        }
       }
 
       // 2. Preparar mensaje y URL de WhatsApp
@@ -644,7 +685,9 @@ document.addEventListener("DOMContentLoaded", () => {
         featurePases &&
         !featurePases.classList.contains("hidden") &&
         isAttending
-          ? ` (${ticketsCount} personas confirmadas)`
+          ? ticketsCount === "1"
+            ? " (1 persona confirmada)"
+            : ` (${ticketsCount} personas confirmadas)`
           : "";
 
       const message = `¡Hola ${INVITATION_CONFIG.nombrePrincipal}! Soy ${name}. ${attendanceText}${ticketsText}.`;
