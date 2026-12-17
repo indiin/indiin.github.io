@@ -131,7 +131,25 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================================
   if (unsealBtn) {
     unsealBtn.addEventListener("click", () => {
-      envelopeScreen.classList.add("opacity-0", "pointer-events-none");
+      const customDelay = parseInt(
+        envelopeScreen && envelopeScreen.dataset
+          ? envelopeScreen.dataset.unsealDelay
+          : "",
+        10,
+      );
+      const totalDelay =
+        !isNaN(customDelay) && customDelay > 500 ? customDelay : 500;
+      const fadeStartDelay =
+        totalDelay > 500 ? Math.max(0, totalDelay - 450) : 0;
+
+      envelopeScreen.classList.add("pointer-events-none");
+      if (fadeStartDelay === 0) {
+        envelopeScreen.classList.add("opacity-0");
+      } else {
+        setTimeout(() => {
+          envelopeScreen.classList.add("opacity-0");
+        }, fadeStartDelay);
+      }
 
       if (bgMusic) {
         bgMusic.volume = 0.6;
@@ -145,7 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (invitationContent) invitationContent.classList.remove("hidden");
         window.scrollTo({ top: 0, behavior: "instant" });
         initScrollReveal(); // Iniciar animaciones de scroll
-      }, 500);
+      }, totalDelay);
     });
   }
 
