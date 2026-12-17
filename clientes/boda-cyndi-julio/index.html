@@ -14,11 +14,11 @@
   <link rel="icon" type="image/png" href="../../assets/img/favicon.png" />
   <link rel="apple-touch-icon" href="../../assets/img/favicon.png" />
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Opción 2 — Romántico Coqueto y Moderno (Parisienne, DM Serif Display, Marcellus, Raleway) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Marcellus&family=Parisienne&family=Raleway:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap"
     rel="stylesheet" />
 
   <!-- Lucide Icons CDN -->
@@ -31,31 +31,239 @@
   <script src="../../shared/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="../../shared/css/invitation-base.css" />
 
-  <!-- Paleta personalizada: Dorado & Rosa Bajito -->
+  <!-- Paleta personalizada: Tickle Me Pink (#FC89AC) & Dorado + Tipografía Editorial -->
   <style>
     :root {
-      --blush-bg: #fdf5f7;
-      --blush-soft: #faeef1;
-      --blush-card: #fffdfe;
-      --blush-border: #edd5dc;
-      --blush-accent: #c48495;
-      --blush-deep: #9e5f70;
-      --ink-warm: #2b1f22;
-      --ink-muted: #6c595f;
+      --rose-bg: #fee5ee;
+      --rose-band: #feeaf1;
+      --rose-tint: #ffe0ea;
+      --rose-border: #fc89ac;
+      --rose-vibrant: #fc89ac;
+      --rose-deep: #c43668;
+      --ink-warm: #2b1820;
+      --ink-muted: #6e4f5c;
+    }
+
+    * {
+      font-family: "Raleway", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .serif {
+      font-family: "DM Serif Display", Georgia, serif;
+    }
+
+    .script {
+      font-family: "Parisienne", cursive;
+      font-weight: 400;
+      font-style: normal;
+      letter-spacing: 0.01em;
+      line-height: 1.18;
+    }
+
+    .display-caps {
+      font-family: "Marcellus", Georgia, serif;
+    }
+
+    .font-mono {
+      font-family: "Marcellus", Georgia, serif;
     }
 
     .shadow-blush-gold {
-      box-shadow: 0 12px 35px -8px rgba(196, 132, 149, 0.22), 0 4px 14px -4px rgba(212, 175, 55, 0.14);
+      box-shadow:
+        0 14px 36px -8px rgba(252, 137, 172, 0.36),
+        0 4px 16px -4px rgba(212, 175, 55, 0.18);
     }
 
     .shadow-blush-card {
-      box-shadow: 0 8px 24px -6px rgba(158, 95, 112, 0.12);
+      box-shadow: 0 10px 26px -6px rgba(252, 137, 172, 0.24);
+    }
+
+    .floral-corner {
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ==========================================
+       SOBRE VIRTUAL REALISTA INTERACTIVO (CARTA)
+       ========================================== */
+    .env-stage {
+      position: relative;
+      width: 100%;
+      max-width: 392px;
+      margin: 0 auto;
+      padding-top: 12px;
+    }
+
+    .env-shell {
+      position: relative;
+      width: 100%;
+      filter: drop-shadow(0 22px 42px rgba(158, 34, 78, 0.28));
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+
+    .env-body-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 390 / 485;
+    }
+
+    /* Solapa trasera superior en pico */
+    .env-back-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.55s ease;
+    }
+
+    /* Carta interior que asoma del sobre */
+    .env-letter {
+      position: absolute;
+      top: 11.5%;
+      left: 8.5%;
+      right: 8.5%;
+      height: 58%;
+      background: linear-gradient(180deg, #fffdfe 0%, #fff7fa 100%);
+      border: 1.5px solid #e6c675;
+      border-radius: 10px 10px 4px 4px;
+      box-shadow: 0 8px 26px rgba(43, 24, 32, 0.18);
+      padding: 16px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+      z-index: 2;
+      will-change: transform, box-shadow;
+      transition:
+        transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.58s ease,
+        border-radius 0.58s ease;
+    }
+
+    /* Bolsillo delantero del sobre (solapas laterales + triángulo inferior) */
+    .env-front-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.55s ease;
+    }
+
+    /* Sello de lacre dorado 3D */
+    .wax-seal-btn {
+      position: absolute;
+      top: 63.5%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      cursor: pointer;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: translate(-50%, -50%) scale(1.07);
+    }
+
+    .wax-seal-btn:active {
+      transform: translate(-50%, -50%) scale(0.96);
+    }
+
+    /* Textos en la solapa inferior del sobre */
+    .env-pocket-copy {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 8.5%;
+      z-index: 6;
+      text-align: center;
+      pointer-events: none;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease;
+    }
+
+    /* FASE 1: Se rompe el sello y la carta se desliza saliendo del sobre */
+    .env-stage.stage-pulling .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(1.24);
+      opacity: 0;
+    }
+
+    .env-stage.stage-pulling .env-letter {
+      transform: translateY(-48%) scale(1.02);
+      box-shadow: 0 18px 38px rgba(43, 24, 32, 0.26);
+    }
+
+    /* FASE 2: La carta pasa al frente, el sobre baja/desaparece y la carta se acerca para leerla */
+    .env-stage.stage-zooming .env-back-layer,
+    .env-stage.stage-zooming .env-front-layer,
+    .env-stage.stage-zooming .env-pocket-copy {
+      transform: translateY(95px) scale(0.92);
+      opacity: 0;
+    }
+
+    .env-stage.stage-zooming .env-letter {
+      z-index: 20;
+      border-radius: 18px;
+      transform: translateY(10%) scale(1.28);
+      box-shadow: 0 28px 65px rgba(158, 34, 78, 0.34), 0 0 0 2px rgba(212, 175, 55, 0.45);
+      transition:
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.72s ease,
+        border-radius 0.5s ease;
+    }
+
+    /* FASE 3: Acercamiento final fundido hacia la invitación digital completa */
+    .env-stage.stage-reveal .env-letter {
+      transform: translateY(6%) scale(1.42);
+      transition: transform 0.45s ease-in;
+    }
+
+    @keyframes invitationFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    #invitationContent:not(.hidden) {
+      animation: invitationFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .wax-seal-disc {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #f9e49e 0%, #dfb84e 42%, #b78a22 78%, #8b6514 100%);
+      box-shadow:
+        0 8px 22px rgba(43, 24, 32, 0.35),
+        inset 0 2px 5px rgba(255, 250, 224, 0.85),
+        inset 0 -3px 6px rgba(105, 72, 10, 0.65),
+        0 0 0 4px rgba(226, 199, 133, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wax-seal-inner {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 245, 204, 0.78);
+      background: radial-gradient(circle at 35% 30%, #f1d27a 0%, #c89b2f 65%, #9d7519 100%);
+      box-shadow: inset 0 2px 5px rgba(107, 74, 12, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff8de;
+      text-shadow: 0 1px 2px rgba(90, 62, 8, 0.75);
     }
   </style>
 </head>
 
 <body
-  class="bg-[#FDF5F7] text-[#2B1F22] antialiased selection:bg-[#F3D5DD] selection:text-[#7D4B59] text-base overflow-x-hidden">
+  class="bg-[#FEE5EE] text-[#2B1820] antialiased selection:bg-[#FDB8CE] selection:text-[#9E224E] text-base overflow-x-hidden">
 
   <!-- Pista de audio de la Boda -->
   <audio id="bgMusic" loop preload="auto">
@@ -63,39 +271,120 @@
   </audio>
 
   <!-- ========================================== -->
-  <!-- 1. PANTALLA INICIAL: SOBRE VIRTUAL         -->
+  <!-- 1. PANTALLA INICIAL: SOBRE EN FORMA CARTA  -->
   <!-- ========================================== -->
-  <div id="envelopeScreen"
-    class="fixed inset-0 z-50 bg-gradient-to-b from-[#FAF0F2] via-[#F7E7EB] to-[#F5E6DF] flex flex-col items-center justify-center p-4 sm:p-6 text-center transition-all duration-700">
-    <div
-      class="max-w-md w-full bg-[#FFFDFE] border-2 border-[#EED6DD] rounded-3xl p-6 sm:p-10 shadow-2xl flex flex-col items-center relative overflow-hidden">
+  <div id="envelopeScreen" data-unseal-delay="1650"
+    class="fixed inset-0 z-50 bg-gradient-to-b from-[#FEE5EE] via-[#FCD0DF] to-[#FDE8F0] flex flex-col items-center justify-center p-4 sm:p-6 text-center transition-opacity duration-500 overflow-hidden">
 
-      <!-- Destellos sutiles Dorado & Rosa Bajito -->
-      <div class="absolute -top-14 -right-14 w-56 h-56 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-14 -left-14 w-56 h-56 bg-[#F2C6D2]/40 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- Etiqueta superior discreta -->
+    <div id="planBadge"
+      class="display-caps mb-3 text-[11px] sm:text-xs font-bold text-[#C43668] uppercase tracking-[0.26em] bg-white/90 px-4 py-1.5 rounded-full border border-[#FC89AC] shadow-sm transition-opacity duration-300">
+      Invitación Especial
+    </div>
 
-      <div id="planBadge"
-        class="mb-3 text-xs sm:text-sm font-bold text-gold-dark uppercase tracking-[0.25em] bg-[#FAF0F2] px-4 py-1.5 rounded-full border border-gold/35">
-        Invitación Especial
-      </div>
+    <div id="envelopeStage" class="env-stage">
+      <div class="env-shell">
+        <div class="env-body-box">
 
-      <span class="text-xs sm:text-sm uppercase tracking-[0.3em] text-[#9E5F70] mb-2 font-semibold">Nuestra Boda</span>
+          <!-- Capa trasera + solapa superior en pico (Tickle Me Pink) -->
+          <svg class="env-back-layer w-full h-full" viewBox="0 0 390 485" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="envBackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E86590" />
+                <stop offset="35%" stop-color="#D9527F" />
+                <stop offset="100%" stop-color="#C74270" />
+              </linearGradient>
+              <linearGradient id="envSideLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FC89AC" />
+                <stop offset="100%" stop-color="#E76A93" />
+              </linearGradient>
+              <linearGradient id="envSideRight" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FC89AC" />
+                <stop offset="100%" stop-color="#E76A93" />
+              </linearGradient>
+              <linearGradient id="envBottomFlap" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FA82A6" />
+                <stop offset="50%" stop-color="#F06F98" />
+                <stop offset="100%" stop-color="#DC5582" />
+              </linearGradient>
+              <linearGradient id="envGoldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F8E29D" />
+                <stop offset="50%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#F3D680" />
+              </linearGradient>
+            </defs>
+            <!-- Silueta del sobre abierto con pico superior redondeado -->
+            <path d="M 195 4 Q 204 4 214 12 L 384 150 Q 388 154 388 162 L 388 475 Q 388 483 380 483 L 10 483 Q 2 483 2 475 L 2 162 Q 2 154 6 150 L 176 12 Q 186 4 195 4 Z"
+              fill="url(#envBackGrad)" stroke="url(#envGoldTrim)" stroke-width="2" />
+          </svg>
 
-      <button id="unsealBtn" class="relative my-6 group cursor-pointer btn-interactive" aria-label="Abrir invitación">
-        <div
-          class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center text-white font-serif font-bold text-3xl sm:text-4xl shadow-blush-gold group-hover:scale-105 transition-transform border-2 border-white/95">
-          C &amp; J
+          <!-- Carta interior que sobresale del sobre -->
+          <div class="env-letter">
+            <img src="img/rosas-acuarela-esquina.png" alt="" aria-hidden="true"
+              class="floral-corner absolute -top-2 -left-2 w-20 h-20 opacity-85 object-contain" />
+            <img src="img/rosas-acuarela-esquina.png" alt="" aria-hidden="true"
+              class="floral-corner absolute -top-2 -right-2 w-20 h-20 scale-x-[-1] opacity-85 object-contain" />
+
+            <span class="relative z-10 serif text-2xl sm:text-[28px] text-[#B88B28] tracking-wide leading-none mt-1 mb-1">
+              Nuestra Boda
+            </span>
+            <span class="relative z-10 script text-2xl sm:text-[28px] text-[#2B1820] leading-none mb-2.5">
+              Cyndi &amp; Julio
+            </span>
+
+            <div class="relative z-10 w-[86%] aspect-[3/2] rounded-xl overflow-hidden border-2 border-[#FC89AC]/70 shadow-md bg-[#FFE0EA]">
+              <img src="img/foto3.jpg" alt="Cyndi & Julio"
+                class="w-full h-full object-cover object-[56%_48%]" />
+            </div>
+          </div>
+
+          <!-- Bolsillo delantero del sobre: solapas izquierda, derecha y triángulo inferior con detalles dorados -->
+          <svg class="env-front-layer w-full h-full" viewBox="0 0 390 485" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Solapa lateral izquierda -->
+            <path d="M 2 158 L 195 314 L 2 476 Z" fill="url(#envSideLeft)" stroke="url(#envGoldTrim)" stroke-width="1.4" />
+            <!-- Solapa lateral derecha -->
+            <path d="M 388 158 L 195 314 L 388 476 Z" fill="url(#envSideRight)" stroke="url(#envGoldTrim)" stroke-width="1.4" />
+            <!-- Solapa inferior frontal en pico -->
+            <path d="M 2 477 L 195 308 L 388 477 Q 388 483 380 483 L 10 483 Q 2 483 2 477 Z"
+              fill="url(#envBottomFlap)" stroke="url(#envGoldTrim)" stroke-width="1.8" />
+            <!-- Marco interior dorado delicado en los bordes laterales e inferior -->
+            <path d="M 12 178 L 12 469 L 378 469 L 378 178" fill="none" stroke="url(#envGoldTrim)" stroke-width="1" opacity="0.65" />
+            <!-- Filigrana dorada sutil en la base -->
+            <g transform="translate(195,468)" fill="url(#envGoldTrim)" opacity="0.9">
+              <circle cx="0" cy="0" r="3" />
+              <path d="M-8,0 Q-20,-7 -34,0 Q-20,5 -8,0 Z" />
+              <path d="M8,0 Q20,-7 34,0 Q20,5 8,0 Z" />
+              <path d="M-40,0 Q-54,-4 -68,0" fill="none" stroke="url(#envGoldTrim)" stroke-width="1.2" />
+              <path d="M40,0 Q54,-4 68,0" fill="none" stroke="url(#envGoldTrim)" stroke-width="1.2" />
+            </g>
+          </svg>
+
+          <!-- Sello de lacre dorado interactivo -->
+          <button id="unsealBtn" type="button" class="wax-seal-btn group" aria-label="Presiona el sello para abrir la invitación">
+            <div class="absolute -inset-2 rounded-full border-2 border-[#F8E29D]/75 animate-ping"></div>
+            <div class="wax-seal-disc">
+              <div class="wax-seal-inner">
+                <span class="display-caps font-bold text-lg tracking-wider">C&amp;J</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Texto personalizado en el frente del sobre -->
+          <div class="env-pocket-copy">
+            <p class="text-[11px] sm:text-xs text-white/95 italic tracking-wide mb-1.5 drop-shadow-sm">
+              Presiona el sello para abrir la invitación
+            </p>
+            <p id="envelopeGuestName"
+              class="serif text-xl sm:text-2xl text-[#FFF4CC] font-semibold tracking-wide leading-tight drop-shadow-sm truncate">
+              Cyndi &amp; Julio
+            </p>
+            <p id="envelopeGuestPasses"
+              class="display-caps text-xs sm:text-sm text-white/95 font-semibold tracking-widest mt-1 drop-shadow-sm">
+              Sábado, 16 de Enero de 2027
+            </p>
+          </div>
+
         </div>
-        <div class="absolute -inset-2 rounded-full border-2 border-[#DFAAB8]/60 animate-ping"></div>
-      </button>
-
-      <h2 class="script font-normal text-4xl sm:text-6xl text-[#2B1F22] mb-2">Cyndi &amp; Julio</h2>
-      <p class="text-sm sm:text-base text-[#6C595F] mb-6 font-medium">Toca el sello para abrir la invitación</p>
-
-      <div
-        class="flex items-center gap-2 text-sm sm:text-base text-gold-dark bg-[#FAF0F2] border border-[#E8C5CF] px-5 py-2 rounded-full font-bold">
-        <i data-lucide="calendar" class="w-4 h-4 text-gold-dark"></i>
-        <span>Sábado, 16 de Enero de 2027</span>
       </div>
     </div>
   </div>
@@ -104,95 +393,116 @@
   <!-- 2. INVITACIÓN REAL COMPLETA                -->
   <!-- ========================================== -->
   <main id="invitationContent"
-    class="hidden min-h-screen max-w-xl mx-auto bg-[#FFFDFE] border-x border-[#EED6DD] relative pb-32 shadow-xl overflow-x-hidden">
+    class="hidden min-h-screen max-w-xl mx-auto bg-[#FFFDFE] border-x border-[#FC89AC] relative pb-32 shadow-2xl overflow-x-hidden">
 
     <!-- REPRODUCTOR DE MÚSICA FIJO FLOTANTE -->
     <div id="feature-audio"
-      class="fixed top-0 left-0 right-0 max-w-xl mx-auto z-40 bg-[#FFFDFE]/92 backdrop-blur-md px-4 sm:px-6 py-2.5 flex justify-between items-center border-b border-[#EED6DD] shadow-sm transition-all duration-300">
+      class="fixed top-0 left-0 right-0 max-w-xl mx-auto z-40 bg-[#FFFDFE]/95 backdrop-blur-md px-4 sm:px-6 py-2.5 flex justify-between items-center border-b border-[#FC89AC] shadow-sm transition-all duration-300">
       <div class="flex items-center gap-2.5 truncate max-w-[65%]">
-        <div class="w-2.5 h-2.5 rounded-full bg-gold animate-pulse shrink-0"></div>
-        <span class="text-xs sm:text-base text-[#2B1F22] serif italic font-bold truncate">Marry You — Bruno Mars</span>
+        <div class="w-2.5 h-2.5 rounded-full bg-[#FC89AC] animate-pulse shrink-0"></div>
+        <span class="text-xs sm:text-base text-[#2B1820] serif italic font-bold truncate">Marry You — Bruno Mars</span>
       </div>
       <button id="toggleMusicBtn"
-        class="flex items-center gap-2 text-xs sm:text-sm text-gold-dark font-bold btn-interactive bg-[#FAF0F2] hover:bg-[#F5E1E7] px-3 py-1.5 rounded-full border border-gold/35 shrink-0">
+        class="flex items-center gap-2 text-xs sm:text-sm text-[#C43668] font-bold btn-interactive bg-[#FFE0EA] hover:bg-[#FFC6D9] px-3 py-1.5 rounded-full border border-[#FC89AC] shrink-0">
         <div class="flex items-end gap-1 h-3.5">
           <div class="w-0.5 bg-gold-dark rounded-full sound-bar" style="animation-delay: 0.1s;"></div>
-          <div class="w-0.5 bg-[#C48495] rounded-full sound-bar" style="animation-delay: 0.3s;"></div>
+          <div class="w-0.5 bg-[#FC89AC] rounded-full sound-bar" style="animation-delay: 0.3s;"></div>
           <div class="w-0.5 bg-gold-dark rounded-full sound-bar" style="animation-delay: 0.2s;"></div>
         </div>
-        <span id="musicStatusText" class="uppercase tracking-wider">Música</span>
+        <span id="musicStatusText" class="display-caps uppercase tracking-wider">Música</span>
       </button>
     </div>
 
     <!-- PORTADA NUPCIAL -->
-    <header
-      class="relative mt-12 h-[540px] sm:h-[580px] overflow-hidden flex flex-col justify-end p-6 sm:p-10 text-center">
-      <!-- TODO: Reemplazar por img/portada.jpg cuando el cliente envíe sus fotografías -->
-      <img loading="lazy"
-        src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop"
-        alt="Cyndi & Julio — Nuestra Boda"
-        class="hero-zoom absolute inset-0 w-full h-full object-cover filter brightness-[0.9] contrast-105" />
-      <div class="absolute inset-0 bg-gradient-to-t from-[#FFFDFE] via-[#2B1F22]/15 to-transparent"></div>
+    <header class="relative mt-12 text-center">
+      <!-- Fotografía principal en su proporción horizontal real (3:2) para lucir completas las manos y el anillo -->
+      <div class="relative w-full aspect-[3/2] sm:h-[390px] overflow-hidden bg-[#FFE0EA]">
+        <img loading="lazy"
+          src="img/foto3.jpg"
+          alt="Cyndi & Julio — Nuestra Boda"
+          class="hero-zoom w-full h-full object-cover object-[56%_48%] filter brightness-[0.96] contrast-105" />
+        <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#FFFDFE] via-[#FFFDFE]/45 to-transparent"></div>
+      </div>
 
-      <div
-        class="relative z-10 reveal bg-[#FFFDFE]/94 backdrop-blur-sm border-2 border-[#EED6DD] rounded-3xl p-6 sm:p-7 shadow-blush-gold">
-        <span class="text-gold-dark text-xs sm:text-base uppercase tracking-[0.35em] font-bold block mb-1.5">Nuestra
-          Boda</span>
-        <h1 class="script font-normal text-5xl sm:text-7xl text-[#2B1F22] mb-2">Cyndi &amp; Julio</h1>
-        <p class="text-sm sm:text-base text-[#6C595F] font-normal italic leading-relaxed">
-          "Hoy celebramos el amor que nos unió y el sueño que por fin se hace realidad."
-        </p>
+      <!-- Tarjeta de portada floral debajo de la foto (sin tapar el anillo) -->
+      <div class="relative z-10 -mt-8 px-5 sm:px-8 pb-2">
+        <div
+          class="reveal relative overflow-hidden bg-[#FFFDFE]/95 backdrop-blur-sm border-2 border-[#FC89AC] rounded-3xl p-6 sm:p-8 shadow-blush-gold">
+          <!-- Flores delicadas en esquinas de la portada -->
+          <img src="img/rosas-acuarela-esquina.png" alt="" aria-hidden="true"
+        class="floral-corner absolute -top-2 -left-2 w-28 h-28 sm:w-28 sm:h-28 opacity-85 object-contain" />
+          <img src="img/rosas-acuarela-esquina.png" alt="" aria-hidden="true"
+        class="floral-corner absolute -bottom-2 -right-2 w-28 h-28 sm:w-28 sm:h-28 rotate-180 opacity-85 object-contain" />
+
+          <span
+            class="relative z-10 display-caps inline-flex items-center gap-2 bg-[#FFE0EA] border border-[#FC89AC] text-[#C43668] text-xs sm:text-sm uppercase tracking-[0.26em] font-bold px-4 py-1.5 rounded-full mb-3 shadow-sm">
+            ✦ Nuestra Boda ✦
+          </span>
+          <h1 class="relative z-10 script text-6xl sm:text-7xl text-[#2B1820] mb-2 leading-tight">Cyndi &amp; Julio</h1>
+          <p class="relative z-10 text-sm sm:text-base text-[#6E4F5C] italic leading-relaxed">
+            "Hoy celebramos el amor que nos unió y el sueño que por fin se hace realidad."
+          </p>
+        </div>
       </div>
     </header>
 
     <!-- BLOQUE PRINCIPAL: RESERVA LA FECHA -->
     <section class="p-5 sm:p-8 text-center">
-      <div class="relative flex py-3 items-center mb-6">
-        <div class="flex-grow border-t border-gold/35"></div>
-        <span class="flex-shrink mx-4 text-[#C48495] text-base font-serif">✦ ✦ ✦</span>
-        <div class="flex-grow border-t border-gold/35"></div>
+      <div class="flex justify-center py-2 mb-5">
+        <img src="img/rosas-acuarela-separador.png" alt="" aria-hidden="true"
+          class="w-60 sm:w-72 h-auto object-contain" />
       </div>
 
       <div
-        class="reveal w-full max-w-md mx-auto bg-white border-2 border-gold/35 rounded-3xl p-6 sm:p-8 shadow-blush-gold relative overflow-hidden">
-        <div class="absolute -top-10 -right-10 w-32 h-32 bg-[#F6DCE3]/45 rounded-full blur-2xl pointer-events-none"></div>
-        <span class="text-xs sm:text-sm uppercase tracking-[0.3em] text-gold-dark font-extrabold block mb-3">Reserva la
-          Fecha</span>
+        class="reveal w-full max-w-md mx-auto bg-white border-2 border-[#FC89AC] rounded-3xl p-6 sm:p-8 shadow-blush-gold relative overflow-hidden">
+        <img src="img/rosas-acuarela-esquina.png" alt="" aria-hidden="true"
+        class="floral-corner absolute -top-3 -right-3 w-24 h-24 scale-x-[-1] opacity-75 object-contain" />
+        <img src="img/rosas-acuarela-esquina.png" alt="" aria-hidden="true"
+        class="floral-corner absolute -bottom-3 -left-3 w-24 h-24 scale-y-[-1] opacity-75 object-contain" />
 
-        <div class="flex items-center justify-center gap-2 sm:gap-4 my-2 flex-nowrap">
-          <span class="text-xl sm:text-3xl font-serif italic text-[#9E5F70] font-semibold">Sábado</span>
+        <span
+          class="relative z-10 display-caps text-xs sm:text-sm uppercase tracking-[0.28em] text-gold-dark font-bold block mb-3">Reserva
+          la Fecha</span>
+
+        <div class="relative z-10 flex items-center justify-center gap-2 sm:gap-4 my-2 flex-nowrap">
+          <span class="serif italic text-xl sm:text-3xl text-[#C43668] font-semibold">Sábado</span>
           <span
-            class="serif text-5xl sm:text-7xl font-bold text-[#2B1F22] border-x-2 border-gold/35 px-3 sm:px-5 leading-none">16</span>
-          <span class="text-xl sm:text-3xl font-serif italic text-[#9E5F70] font-semibold">Enero</span>
+            class="display-caps text-5xl sm:text-7xl font-bold text-[#2B1820] border-x-2 border-[#FC89AC] px-3 sm:px-5 leading-none">16</span>
+          <span class="serif italic text-xl sm:text-3xl text-[#C43668] font-semibold">Enero</span>
         </div>
 
-        <p class="serif text-3xl sm:text-4xl font-bold text-[#2B1F22] mt-2 sm:mt-3">2027</p>
+        <p class="relative z-10 display-caps text-2xl sm:text-3xl font-bold text-[#2B1820] tracking-widest mt-2 sm:mt-3">
+          2027</p>
         <div
-          class="mt-5 pt-4 border-t border-[#EED6DD] flex items-center justify-center gap-2 text-sm sm:text-base text-[#6C595F] font-semibold">
-          <i data-lucide="map-pin" class="w-4 h-4 text-gold-dark shrink-0"></i>
+          class="relative z-10 mt-5 pt-4 border-t border-[#FC89AC] flex items-center justify-center gap-2 text-sm sm:text-base text-[#6E4F5C] font-semibold">
+          <i data-lucide="map-pin" class="w-4 h-4 text-[#FC89AC] shrink-0"></i>
           <span>Tuxtla Gutiérrez, Chiapas.</span>
         </div>
       </div>
     </section>
 
     <!-- MENSAJE DE LOS NOVIOS (CARTA EXTENDIDA VIP) -->
-    <section class="p-6 sm:p-10 text-center bg-[#FCF3F5]/80">
-      <div class="relative flex py-3 items-center mb-6">
-        <div class="flex-grow border-t border-gold/35"></div>
-        <span class="flex-shrink mx-4 text-[#C48495] text-base font-serif">✦ ✦ ✦</span>
-        <div class="flex-grow border-t border-gold/35"></div>
+    <section class="p-6 sm:p-10 text-center bg-[#FEEAF1] relative overflow-hidden">
+      <img src="img/rosas-acuarela-esquina.png" alt="" aria-hidden="true"
+        class="floral-corner absolute -top-3 -left-3 w-28 h-28 opacity-60 object-contain" />
+      <img src="img/rosas-acuarela-esquina.png" alt="" aria-hidden="true"
+        class="floral-corner absolute -bottom-3 -right-3 w-28 h-28 rotate-180 opacity-60 object-contain" />
+
+      <div class="relative z-10 flex justify-center py-2 mb-5">
+        <img src="img/rosas-acuarela-separador.png" alt="" aria-hidden="true"
+          class="w-60 sm:w-72 h-auto object-contain" />
       </div>
 
-      <div class="reveal max-w-lg mx-auto">
+      <div class="relative z-10 reveal max-w-lg mx-auto">
         <div
-          class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-gold-dark flex items-center justify-center mx-auto mb-3.5 border border-gold/35 shadow-sm">
+          class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-[#C43668] flex items-center justify-center mx-auto mb-3.5 border border-[#FC89AC] shadow-sm">
           <i data-lucide="quote" class="w-6 h-6 sm:w-7 sm:h-7"></i>
         </div>
-        <span class="text-xs sm:text-sm text-[#9E5F70] uppercase tracking-[0.3em] font-bold block mb-3">Nuestra
+        <span class="display-caps text-xs sm:text-sm text-[#C43668] uppercase tracking-[0.28em] font-bold block mb-3">Nuestra
           Historia</span>
 
         <div id="mensaje-esencial" class="hidden">
-          <p class="serif text-xl sm:text-3xl italic text-[#2B1F22] leading-relaxed">
+          <p class="serif text-xl sm:text-3xl italic text-[#2B1820] leading-relaxed">
             "Hoy celebramos el amor que nos unió y el sueño que por fin se hace realidad."
           </p>
         </div>
@@ -201,17 +511,17 @@
           <h3 class="serif text-2xl sm:text-4xl italic text-gold-dark mb-4 font-semibold">
             Bienvenidos a Nuestro Gran Día
           </h3>
-          <p class="text-base sm:text-lg text-[#2B1F22] leading-relaxed font-normal mb-6">
+          <p class="text-base sm:text-lg text-[#2B1820] leading-relaxed font-normal mb-6">
             Hoy celebramos el amor que nos unió y el sueño que por fin se hace realidad. Gracias por acompañarnos,
             por sus oraciones, sus consejos y por ser parte de esta historia. Que esta noche esté llena de amor,
             risas y recuerdos bonitos. Con todo nuestro cariño, les damos la bienvenida a nuestra celebración.
           </p>
 
           <div class="mt-4 text-center">
-            <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-[#9E5F70] block mb-1 font-semibold">
+            <span class="display-caps text-xs sm:text-sm uppercase tracking-[0.22em] text-[#C43668] block mb-1 font-bold">
               — Con todo nuestro cariño —
             </span>
-            <span class="script text-4xl sm:text-5xl text-gold-dark block leading-tight mt-1">
+            <span class="script text-5xl sm:text-6xl text-gold-dark block leading-tight mt-1">
               Cyndi &amp; Julio
             </span>
           </div>
@@ -221,53 +531,52 @@
 
     <!-- NUESTROS PADRES -->
     <section class="p-6 sm:p-10 text-center">
-      <div class="relative flex py-3 items-center mb-6">
-        <div class="flex-grow border-t border-gold/35"></div>
-        <span class="flex-shrink mx-4 text-[#C48495] text-base font-serif">✦ ✦ ✦</span>
-        <div class="flex-grow border-t border-gold/35"></div>
+      <div class="flex justify-center py-2 mb-5">
+        <img src="img/rosas-acuarela-separador.png" alt="" aria-hidden="true"
+          class="w-60 sm:w-72 h-auto object-contain" />
       </div>
 
       <div class="reveal">
         <div
-          class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#FAF0F2] text-gold-dark flex items-center justify-center mx-auto mb-3.5 border border-gold/30">
+          class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#FFE0EA] text-[#C43668] flex items-center justify-center mx-auto mb-3.5 border border-[#FC89AC]">
           <i data-lucide="heart-handshake" class="w-6 h-6 sm:w-7 sm:h-7"></i>
         </div>
-        <span class="text-xs sm:text-sm text-[#9E5F70] uppercase tracking-[0.25em] font-bold block mb-1.5">Con la
-          bendición y amor de</span>
-        <h3 class="serif text-3xl sm:text-5xl italic text-[#2B1F22] mb-3">Nuestros Padres</h3>
-        <p class="text-sm sm:text-base text-[#6C595F] italic leading-relaxed max-w-md mx-auto mb-6">
+        <span class="display-caps text-xs sm:text-sm text-[#C43668] uppercase tracking-[0.22em] font-bold block mb-1.5">Con
+          la bendición y amor de</span>
+        <h3 class="serif text-3xl sm:text-5xl italic text-[#2B1820] mb-3">Nuestros Padres</h3>
+        <p class="text-sm sm:text-base text-[#6E4F5C] italic leading-relaxed max-w-md mx-auto mb-6">
           "Gracias por darnos la vida, por su amor y por bendecirnos este nuevo camino. Todo lo que somos es gracias a
           ustedes. Los amamos."
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm sm:text-base">
-          <div class="bg-white border-2 border-[#EED6DD] rounded-3xl p-5 sm:p-6 text-center shadow-blush-card">
+          <div class="bg-white border-2 border-[#FC89AC] rounded-3xl p-5 sm:p-6 text-center shadow-blush-card">
             <div
-              class="w-10 h-10 rounded-full bg-[#FAF0F2] text-gold-dark flex items-center justify-center mx-auto mb-2.5 border border-gold/25">
+              class="w-10 h-10 rounded-full bg-[#FFE0EA] text-[#C43668] flex items-center justify-center mx-auto mb-2.5 border border-[#FC89AC]">
               <i data-lucide="users" class="w-5 h-5"></i>
             </div>
-            <span class="text-xs uppercase tracking-widest text-gold-dark block font-mono font-bold mb-2">Padres de la
+            <span class="display-caps text-xs uppercase tracking-widest text-gold-dark block font-bold mb-2">Padres de la
               Novia</span>
-            <p class="font-bold text-base sm:text-lg text-[#2B1F22]">
-              Roberto Mejía Sarmiento <span class="text-gold-dark font-serif" title="En memoria">✝</span>
+            <p class="font-bold text-base sm:text-lg text-[#2B1820]">
+              Roberto Mejía Sarmiento <span class="text-gold-dark serif" title="En memoria">✝</span>
             </p>
-            <p class="font-bold text-base sm:text-lg text-[#2B1F22] mt-1">
+            <p class="font-bold text-base sm:text-lg text-[#2B1820] mt-1">
               &amp; Gloria María Cruz Cruz
             </p>
           </div>
 
-          <div class="bg-white border-2 border-[#EED6DD] rounded-3xl p-5 sm:p-6 text-center shadow-blush-card">
+          <div class="bg-white border-2 border-[#FC89AC] rounded-3xl p-5 sm:p-6 text-center shadow-blush-card">
             <div
-              class="w-10 h-10 rounded-full bg-[#FAF0F2] text-gold-dark flex items-center justify-center mx-auto mb-2.5 border border-gold/25">
+              class="w-10 h-10 rounded-full bg-[#FFE0EA] text-[#C43668] flex items-center justify-center mx-auto mb-2.5 border border-[#FC89AC]">
               <i data-lucide="users" class="w-5 h-5"></i>
             </div>
-            <span class="text-xs uppercase tracking-widest text-gold-dark block font-mono font-bold mb-2">Padres del
+            <span class="display-caps text-xs uppercase tracking-widest text-gold-dark block font-bold mb-2">Padres del
               Novio</span>
-            <p class="font-bold text-base sm:text-lg text-[#2B1F22]">
-              Ruperto Sánchez Díaz <span class="text-gold-dark font-serif" title="En memoria">✝</span>
+            <p class="font-bold text-base sm:text-lg text-[#2B1820]">
+              Ruperto Sánchez Díaz <span class="text-gold-dark serif" title="En memoria">✝</span>
             </p>
-            <p class="font-bold text-base sm:text-lg text-[#2B1F22] mt-1">
-              &amp; María Ofelia Paniagua Ochoa <span class="text-gold-dark font-serif" title="En memoria">✝</span>
+            <p class="font-bold text-base sm:text-lg text-[#2B1820] mt-1">
+              &amp; María Ofelia Paniagua Ochoa <span class="text-gold-dark serif" title="En memoria">✝</span>
             </p>
           </div>
         </div>
@@ -275,55 +584,53 @@
     </section>
 
     <!-- CUENTA REGRESIVA DINÁMICA REAL -->
-    <section class="reveal p-6 sm:p-10 text-center bg-[#FCF3F5]/80">
-      <div class="relative flex py-3 items-center mb-6">
-        <div class="flex-grow border-t border-gold/35"></div>
-        <span class="flex-shrink mx-4 text-[#C48495] text-base font-serif">✦ ✦ ✦</span>
-        <div class="flex-grow border-t border-gold/35"></div>
+    <section class="reveal p-6 sm:p-10 text-center bg-[#FEEAF1]">
+      <div class="flex justify-center py-2 mb-5">
+        <img src="img/rosas-acuarela-separador.png" alt="" aria-hidden="true"
+          class="w-60 sm:w-72 h-auto object-contain" />
       </div>
 
       <div
-        class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-gold-dark flex items-center justify-center mx-auto mb-3.5 border border-gold/35 shadow-sm">
+        class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-[#C43668] flex items-center justify-center mx-auto mb-3.5 border border-[#FC89AC] shadow-sm">
         <i data-lucide="hourglass" class="w-6 h-6 sm:w-7 sm:h-7"></i>
       </div>
-      <span class="text-xs sm:text-sm text-gold-dark uppercase tracking-widest font-extrabold block mb-5">FALTAN PARA EL
-        GRAN DÍA</span>
-      <div class="grid grid-cols-4 gap-2 sm:gap-4 font-mono">
-        <div class="bg-white border-2 border-[#EED6DD] p-3 sm:p-5 rounded-2xl shadow-blush-card">
-          <span id="countdown-days" class="text-2xl sm:text-4xl font-bold text-[#2B1F22] block">--</span>
-          <span class="text-[10px] sm:text-xs text-[#9E5F70] uppercase font-bold mt-1 block">Días</span>
+      <span class="display-caps text-xs sm:text-sm text-gold-dark uppercase tracking-[0.25em] font-bold block mb-5">FALTAN
+        PARA EL GRAN DÍA</span>
+      <div class="grid grid-cols-4 gap-2 sm:gap-4">
+        <div class="bg-white border-2 border-[#FC89AC] p-3 sm:p-5 rounded-2xl shadow-blush-card">
+          <span id="countdown-days" class="display-caps text-2xl sm:text-4xl font-bold text-[#2B1820] block">--</span>
+          <span class="display-caps text-[10px] sm:text-xs text-[#C43668] uppercase font-bold mt-1 block">Días</span>
         </div>
-        <div class="bg-white border-2 border-[#EED6DD] p-3 sm:p-5 rounded-2xl shadow-blush-card">
-          <span id="countdown-hours" class="text-2xl sm:text-4xl font-bold text-[#2B1F22] block">--</span>
-          <span class="text-[10px] sm:text-xs text-[#9E5F70] uppercase font-bold mt-1 block">Horas</span>
+        <div class="bg-white border-2 border-[#FC89AC] p-3 sm:p-5 rounded-2xl shadow-blush-card">
+          <span id="countdown-hours" class="display-caps text-2xl sm:text-4xl font-bold text-[#2B1820] block">--</span>
+          <span class="display-caps text-[10px] sm:text-xs text-[#C43668] uppercase font-bold mt-1 block">Horas</span>
         </div>
-        <div class="bg-white border-2 border-[#EED6DD] p-3 sm:p-5 rounded-2xl shadow-blush-card">
-          <span id="countdown-minutes" class="text-2xl sm:text-4xl font-bold text-[#2B1F22] block">--</span>
-          <span class="text-[10px] sm:text-xs text-[#9E5F70] uppercase font-bold mt-1 block">Min</span>
+        <div class="bg-white border-2 border-[#FC89AC] p-3 sm:p-5 rounded-2xl shadow-blush-card">
+          <span id="countdown-minutes" class="display-caps text-2xl sm:text-4xl font-bold text-[#2B1820] block">--</span>
+          <span class="display-caps text-[10px] sm:text-xs text-[#C43668] uppercase font-bold mt-1 block">Min</span>
         </div>
-        <div class="bg-white border-2 border-[#EED6DD] p-3 sm:p-5 rounded-2xl shadow-blush-card">
-          <span id="countdown-seconds" class="text-2xl sm:text-4xl font-bold text-[#2B1F22] block">--</span>
-          <span class="text-[10px] sm:text-xs text-[#9E5F70] uppercase font-bold mt-1 block">Seg</span>
+        <div class="bg-white border-2 border-[#FC89AC] p-3 sm:p-5 rounded-2xl shadow-blush-card">
+          <span id="countdown-seconds" class="display-caps text-2xl sm:text-4xl font-bold text-[#2B1820] block">--</span>
+          <span class="display-caps text-[10px] sm:text-xs text-[#C43668] uppercase font-bold mt-1 block">Seg</span>
         </div>
       </div>
     </section>
 
     <!-- GALERÍA FOTOGRÁFICA VIP -->
     <section class="p-6 sm:p-10">
-      <div class="relative flex py-3 items-center mb-6">
-        <div class="flex-grow border-t border-gold/35"></div>
-        <span class="flex-shrink mx-4 text-[#C48495] text-base font-serif">✦ ✦ ✦</span>
-        <div class="flex-grow border-t border-gold/35"></div>
+      <div class="flex justify-center py-2 mb-5">
+        <img src="img/rosas-acuarela-separador.png" alt="" aria-hidden="true"
+          class="w-60 sm:w-72 h-auto object-contain" />
       </div>
 
       <div class="flex items-center justify-between mb-6 reveal">
         <div>
-          <span class="text-xs sm:text-sm text-[#9E5F70] uppercase tracking-widest font-bold block mb-1">Nuestra
+          <span class="display-caps text-xs sm:text-sm text-[#C43668] uppercase tracking-[0.22em] font-bold block mb-1">Nuestra
             Historia</span>
-          <h3 class="serif text-3xl sm:text-5xl italic text-[#2B1F22]">Nuestros Momentos</h3>
+          <h3 class="serif text-3xl sm:text-5xl italic text-[#2B1820]">Nuestros Momentos</h3>
         </div>
         <span id="galeria-badge"
-          class="text-xs sm:text-sm text-gold-dark bg-[#FAF0F2] border border-gold/35 px-3 py-1.5 rounded-full font-mono font-bold">Álbum
+          class="display-caps text-[11px] sm:text-xs text-[#C43668] bg-[#FFE0EA] border border-[#FC89AC] px-3 py-1.5 rounded-full font-bold">Álbum
           Completo</span>
       </div>
 
@@ -331,14 +638,14 @@
       <div class="grid grid-cols-2 gap-3.5 sm:gap-5">
         <!-- Par vertical superior: Foto 1 & Foto 5 -->
         <div
-          class="reveal aspect-[2/3] rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-[#EED6DD] group shadow-blush-card bg-[#FAF0F2]">
+          class="reveal aspect-[2/3] rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-[#FC89AC] group shadow-blush-card bg-[#FFE0EA]">
           <img loading="lazy"
             src="img/foto1.jpg"
             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
             alt="Detalle nupcial — Anillo de compromiso" />
         </div>
         <div
-          class="reveal delay-100 aspect-[2/3] rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-[#EED6DD] group shadow-blush-card bg-[#FAF0F2]">
+          class="reveal delay-100 aspect-[2/3] rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-[#FC89AC] group shadow-blush-card bg-[#FFE0EA]">
           <img loading="lazy"
             src="img/foto5.jpg"
             class="w-full h-full object-cover object-[50%_55%] group-hover:scale-105 transition-transform duration-500"
@@ -347,7 +654,7 @@
 
         <!-- Panorámica horizontal: Foto 3 (3:2 completa, sin recorte) -->
         <div
-          class="reveal col-span-2 aspect-[3/2] rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-[#EED6DD] group shadow-blush-card bg-[#FAF0F2]">
+          class="reveal col-span-2 aspect-[3/2] rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-[#FC89AC] group shadow-blush-card bg-[#FFE0EA]">
           <img loading="lazy"
             src="img/foto3.jpg"
             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
@@ -358,7 +665,7 @@
       <div id="galeria-vip-extra" class="grid grid-cols-2 gap-3.5 sm:gap-5 mt-3.5 sm:mt-5">
         <!-- Panorámica horizontal: Foto 4 (3:2 completa, sin recorte) -->
         <div
-          class="reveal col-span-2 aspect-[3/2] rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-[#EED6DD] group shadow-blush-card bg-[#FAF0F2]">
+          class="reveal col-span-2 aspect-[3/2] rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-[#FC89AC] group shadow-blush-card bg-[#FFE0EA]">
           <img loading="lazy"
             src="img/foto4.jpg"
             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
@@ -367,7 +674,7 @@
 
         <!-- Cierre editorial vertical: Foto 2 (protagonista centrada) -->
         <div
-          class="reveal delay-100 col-span-2 aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-[#EED6DD] group shadow-blush-card bg-[#FAF0F2]">
+          class="reveal delay-100 col-span-2 aspect-[4/5] rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-[#FC89AC] group shadow-blush-card bg-[#FFE0EA]">
           <img loading="lazy"
             src="img/foto2.jpg"
             class="w-full h-full object-cover object-[50%_55%] group-hover:scale-105 transition-transform duration-500"
@@ -377,225 +684,208 @@
     </section>
 
     <!-- ¿DÓNDE & CUÁNDO? (LOCACIONES CON GOOGLE MAPS) -->
-    <section class="p-6 sm:p-10 space-y-5 bg-[#FCF3F5]/80">
-      <div class="relative flex py-3 items-center mb-6">
-        <div class="flex-grow border-t border-gold/35"></div>
-        <span class="flex-shrink mx-4 text-[#C48495] text-base font-serif">✦ ✦ ✦</span>
-        <div class="flex-grow border-t border-gold/35"></div>
+    <section class="p-6 sm:p-10 space-y-5 bg-[#FEEAF1]">
+      <div class="flex justify-center py-2 mb-4">
+        <img src="img/rosas-acuarela-separador.png" alt="" aria-hidden="true"
+          class="w-60 sm:w-72 h-auto object-contain" />
       </div>
 
       <div class="text-center reveal">
         <span
-          class="text-xs sm:text-sm text-[#9E5F70] uppercase tracking-[0.3em] font-bold block mb-1.5">Locaciones</span>
-        <h3 class="serif text-3xl sm:text-5xl italic text-[#2B1F22]">¿Dónde &amp; Cuándo?</h3>
+          class="display-caps text-xs sm:text-sm text-[#C43668] uppercase tracking-[0.28em] font-bold block mb-1.5">Locaciones</span>
+        <h3 class="serif text-3xl sm:text-5xl italic text-[#2B1820]">¿Dónde &amp; Cuándo?</h3>
       </div>
 
       <!-- Ceremonia Religiosa -->
-      <div class="reveal bg-white border-2 border-[#EED6DD] rounded-3xl p-6 sm:p-7 shadow-blush-card">
+      <div class="reveal bg-white border-2 border-[#FC89AC] rounded-3xl p-6 sm:p-7 shadow-blush-card">
         <div class="flex items-center gap-3.5 mb-3.5">
           <div
-            class="w-12 h-12 rounded-2xl bg-[#FAF0F2] text-gold-dark flex items-center justify-center shrink-0 border border-gold/35">
-            <i data-lucide="church" class="w-6 h-6 text-gold-dark"></i>
+            class="w-12 h-12 rounded-2xl bg-[#FFE0EA] text-[#C43668] flex items-center justify-center shrink-0 border border-[#FC89AC]">
+            <i data-lucide="church" class="w-6 h-6 text-[#C43668]"></i>
           </div>
           <div>
-            <h4 class="font-bold text-lg sm:text-xl text-[#2B1F22]">Ceremonia Religiosa</h4>
-            <span class="text-sm sm:text-base text-gold-dark font-extrabold flex items-center gap-1.5 mt-0.5">
+            <h4 class="serif font-bold text-xl sm:text-2xl text-[#2B1820]">Ceremonia Religiosa</h4>
+            <span class="text-sm sm:text-base text-gold-dark font-bold flex items-center gap-1.5 mt-0.5">
               <i data-lucide="clock" class="w-4 h-4"></i> 4:00 PM (16:00 hrs)
             </span>
           </div>
         </div>
-        <p class="text-sm sm:text-base text-[#6C595F] mb-5 leading-relaxed">
-          <strong class="text-[#2B1F22] text-base sm:text-lg block mb-0.5">Iglesia San José Mirador</strong>
+        <p class="text-sm sm:text-base text-[#6E4F5C] mb-5 leading-relaxed">
+          <strong class="text-[#2B1820] text-base sm:text-lg block mb-0.5">Iglesia San José Mirador</strong>
           Calle 13 Poniente Norte esq. con 11ª Norte, Col. El Mirador, Tuxtla Gutiérrez, Chiapas.
         </p>
-        <!-- TODO: Confirmar enlace exacto de pin en Google Maps con el cliente -->
         <a href="https://www.google.com/maps/search/?api=1&query=Iglesia+San+Jose+Mirador+Calle+13+Pte+Nte+11+Norte+El+Mirador+Tuxtla+Gutierrez+Chiapas"
           target="_blank" rel="noopener noreferrer"
-          class="w-full py-3.5 bg-[#FAF0F2] hover:bg-gold/15 text-[#2B1F22] border-2 border-[#EED6DD] hover:border-gold/50 rounded-2xl text-sm sm:text-base font-bold flex items-center justify-center gap-2 transition-all btn-interactive">
-          <i data-lucide="map-pin" class="w-4 h-4 text-gold-dark"></i> Abrir en Google Maps
+          class="w-full py-3.5 bg-[#FFE0EA] hover:bg-[#FFC6D9] text-[#2B1820] border-2 border-[#FC89AC] hover:border-gold/60 rounded-2xl text-sm sm:text-base font-bold flex items-center justify-center gap-2 transition-all btn-interactive">
+          <i data-lucide="map-pin" class="w-4 h-4 text-[#C43668]"></i> Abrir en Google Maps
         </a>
       </div>
 
       <!-- Recepción & Fiesta -->
-      <div class="reveal delay-100 bg-white border-2 border-[#EED6DD] rounded-3xl p-6 sm:p-7 shadow-blush-card">
+      <div class="reveal delay-100 bg-white border-2 border-[#FC89AC] rounded-3xl p-6 sm:p-7 shadow-blush-card">
         <div class="flex items-center gap-3.5 mb-3.5">
           <div
-            class="w-12 h-12 rounded-2xl bg-[#FAF0F2] text-gold-dark flex items-center justify-center shrink-0 border border-gold/35">
-            <i data-lucide="party-popper" class="w-6 h-6 text-gold-dark"></i>
+            class="w-12 h-12 rounded-2xl bg-[#FFE0EA] text-[#C43668] flex items-center justify-center shrink-0 border border-[#FC89AC]">
+            <i data-lucide="party-popper" class="w-6 h-6 text-[#C43668]"></i>
           </div>
           <div>
-            <h4 class="font-bold text-lg sm:text-xl text-[#2B1F22]">Recepción &amp; Fiesta</h4>
-            <span class="text-sm sm:text-base text-gold-dark font-extrabold flex items-center gap-1.5 mt-0.5">
+            <h4 class="serif font-bold text-xl sm:text-2xl text-[#2B1820]">Recepción &amp; Fiesta</h4>
+            <span class="text-sm sm:text-base text-gold-dark font-bold flex items-center gap-1.5 mt-0.5">
               <i data-lucide="clock" class="w-4 h-4"></i> 6:00 PM (18:00 hrs)
             </span>
           </div>
         </div>
-        <p class="text-sm sm:text-base text-[#6C595F] mb-3 leading-relaxed">
-          <strong class="text-[#2B1F22] text-base sm:text-lg block mb-0.5">Salón Country Royal</strong>
+        <p class="text-sm sm:text-base text-[#6E4F5C] mb-3 leading-relaxed">
+          <strong class="text-[#2B1820] text-base sm:text-lg block mb-0.5">Salón Country Royal</strong>
           San Antonio #167, Col. La Gloria, C.P. 29060, Tuxtla Gutiérrez, Chiapas.
         </p>
         <div
-          class="inline-flex items-center gap-2 text-xs sm:text-sm text-[#9E5F70] bg-[#FAF0F2] border border-[#EED6DD] px-3.5 py-1.5 rounded-full font-semibold mb-5">
+          class="inline-flex items-center gap-2 text-xs sm:text-sm text-[#C43668] bg-[#FFE0EA] border border-[#FC89AC] px-3.5 py-1.5 rounded-full font-semibold mb-5">
           <i data-lucide="car" class="w-4 h-4 text-gold-dark shrink-0"></i>
           <span>Valet Parking sin costo en entrada principal</span>
         </div>
-        <!-- TODO: Confirmar enlace exacto de pin en Google Maps con el cliente -->
         <a href="https://www.google.com/maps/search/?api=1&query=Salon+Country+Royal+San+Antonio+167+Col+La+Gloria+29060+Tuxtla+Gutierrez+Chiapas"
           target="_blank" rel="noopener noreferrer"
-          class="w-full py-3.5 bg-[#FAF0F2] hover:bg-gold/15 text-[#2B1F22] border-2 border-[#EED6DD] hover:border-gold/50 rounded-2xl text-sm sm:text-base font-bold flex items-center justify-center gap-2 transition-all btn-interactive">
-          <i data-lucide="map-pin" class="w-4 h-4 text-gold-dark"></i> Abrir en Google Maps
+          class="w-full py-3.5 bg-[#FFE0EA] hover:bg-[#FFC6D9] text-[#2B1820] border-2 border-[#FC89AC] hover:border-gold/60 rounded-2xl text-sm sm:text-base font-bold flex items-center justify-center gap-2 transition-all btn-interactive">
+          <i data-lucide="map-pin" class="w-4 h-4 text-[#C43668]"></i> Abrir en Google Maps
         </a>
       </div>
     </section>
 
     <!-- ITINERARIO DETALLADO (Exclusivo VIP) -->
     <section id="feature-itinerario" class="p-6 sm:p-10">
-      <div class="relative flex py-3 items-center mb-6">
-        <div class="flex-grow border-t border-gold/35"></div>
-        <span class="flex-shrink mx-4 text-[#C48495] text-base font-serif">✦ ✦ ✦</span>
-        <div class="flex-grow border-t border-gold/35"></div>
+      <div class="flex justify-center py-2 mb-5">
+        <img src="img/rosas-acuarela-separador.png" alt="" aria-hidden="true"
+          class="w-60 sm:w-72 h-auto object-contain" />
       </div>
 
       <div class="text-center mb-6 reveal">
         <div
-          class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#FAF0F2] text-gold-dark flex items-center justify-center mx-auto mb-3.5 border border-gold/30">
+          class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#FFE0EA] text-[#C43668] flex items-center justify-center mx-auto mb-3.5 border border-[#FC89AC]">
           <i data-lucide="calendar-check" class="w-6 h-6 sm:w-7 sm:h-7"></i>
         </div>
-        <span class="text-xs sm:text-sm text-[#9E5F70] uppercase tracking-[0.25em] font-bold block mb-1">Paso a
-          Paso</span>
-        <h3 class="serif text-3xl sm:text-5xl italic text-[#2B1F22]">Itinerario del Evento</h3>
+        <span class="display-caps text-xs sm:text-sm text-[#C43668] uppercase tracking-[0.25em] font-bold block mb-1">Paso
+          a Paso</span>
+        <h3 class="serif text-3xl sm:text-5xl italic text-[#2B1820]">Itinerario del Evento</h3>
       </div>
 
       <div class="space-y-3.5 text-sm sm:text-base">
         <div
-          class="reveal flex items-center gap-3.5 bg-white p-4 sm:p-5 rounded-2xl border-2 border-[#EED6DD] shadow-blush-card">
+          class="reveal flex items-center gap-3.5 bg-white p-4 sm:p-5 rounded-2xl border-2 border-[#FC89AC] shadow-blush-card">
           <div
-            class="w-11 h-11 rounded-xl bg-[#FAF0F2] text-gold-dark flex items-center justify-center shrink-0 border border-gold/25">
-            <i data-lucide="church" class="w-5 h-5 text-gold-dark"></i>
+            class="w-11 h-11 rounded-xl bg-[#FFE0EA] text-[#C43668] flex items-center justify-center shrink-0 border border-[#FC89AC]">
+            <i data-lucide="church" class="w-5 h-5 text-[#C43668]"></i>
           </div>
           <div class="flex-1">
-            <span class="font-mono text-gold-dark font-extrabold text-xs sm:text-sm block">4:00 PM</span>
-            <span class="text-base sm:text-lg text-[#2B1F22] font-bold block">Ceremonia Religiosa</span>
-            <span class="text-xs sm:text-sm text-[#6C595F]">Iglesia San José Mirador</span>
+            <span class="display-caps text-gold-dark font-bold text-xs sm:text-sm block">4:00 PM</span>
+            <span class="serif text-lg sm:text-xl text-[#2B1820] font-bold block">Ceremonia Religiosa</span>
+            <span class="text-xs sm:text-sm text-[#6E4F5C]">Iglesia San José Mirador</span>
           </div>
         </div>
 
         <div
-          class="reveal delay-100 flex items-center gap-3.5 bg-white p-4 sm:p-5 rounded-2xl border-2 border-[#EED6DD] shadow-blush-card">
+          class="reveal delay-100 flex items-center gap-3.5 bg-white p-4 sm:p-5 rounded-2xl border-2 border-[#FC89AC] shadow-blush-card">
           <div
-            class="w-11 h-11 rounded-xl bg-[#FAF0F2] text-gold-dark flex items-center justify-center shrink-0 border border-gold/25">
-            <i data-lucide="wine" class="w-5 h-5 text-gold-dark"></i>
+            class="w-11 h-11 rounded-xl bg-[#FFE0EA] text-[#C43668] flex items-center justify-center shrink-0 border border-[#FC89AC]">
+            <i data-lucide="wine" class="w-5 h-5 text-[#C43668]"></i>
           </div>
           <div class="flex-1">
-            <span class="font-mono text-gold-dark font-extrabold text-xs sm:text-sm block">6:00 PM</span>
-            <span class="text-base sm:text-lg text-[#2B1F22] font-bold block">Recepción &amp; Celebración</span>
-            <span class="text-xs sm:text-sm text-[#6C595F]">Salón Country Royal</span>
+            <span class="display-caps text-gold-dark font-bold text-xs sm:text-sm block">6:00 PM</span>
+            <span class="serif text-lg sm:text-xl text-[#2B1820] font-bold block">Recepción &amp; Celebración</span>
+            <span class="text-xs sm:text-sm text-[#6E4F5C]">Salón Country Royal</span>
           </div>
         </div>
-
-        <!--
-          TODO: Cuando el cliente confirme los horarios restantes (Vals, Cena, Apertura de Pista),
-          descomenta y llena los bloques de abajo:
-
-        <div class="reveal delay-200 flex items-center gap-3.5 bg-white p-4 sm:p-5 rounded-2xl border-2 border-[#EED6DD] shadow-blush-card">
-          <div class="w-11 h-11 rounded-xl bg-[#FAF0F2] text-gold-dark flex items-center justify-center shrink-0 border border-gold/25">
-            <i data-lucide="utensils" class="w-5 h-5 text-gold-dark"></i>
-          </div>
-          <div class="flex-1">
-            <span class="font-mono text-gold-dark font-extrabold text-xs sm:text-sm block">HORA</span>
-            <span class="text-base sm:text-lg text-[#2B1F22] font-bold block">Cena y Brindis de Honor</span>
-          </div>
-        </div>
-        -->
       </div>
     </section>
 
-    <!--
-      =======================================================================
-      CORTE DE HONOR & PADRINOS (Exclusivo VIP)
-      Pendiente: El cliente dejó los nombres en blanco (solo agregó el rol "BIBLIA").
-      Descomentar y completar cuando envíe los nombres definitivos.
-      =======================================================================
-    <section id="feature-padrinos" class="p-6 sm:p-10 bg-[#FCF3F5]/80">
-      <div class="relative flex py-3 items-center mb-6">
-        <div class="flex-grow border-t border-gold/35"></div>
-        <span class="flex-shrink mx-4 text-[#C48495] text-base font-serif">✦ ✦ ✦</span>
-        <div class="flex-grow border-t border-gold/35"></div>
+    <!-- CORTE DE HONOR & MADRINAS (Exclusivo VIP) -->
+    <section id="feature-padrinos" class="p-6 sm:p-10 bg-[#FEEAF1] relative overflow-hidden">
+      <img src="img/rosas-acuarela-esquina.png" alt="" aria-hidden="true"
+        class="floral-corner absolute -top-3 -right-3 w-24 h-24 scale-x-[-1] opacity-55 object-contain" />
+
+      <div class="relative z-10 flex justify-center py-2 mb-5">
+        <img src="img/rosas-acuarela-separador.png" alt="" aria-hidden="true"
+          class="w-60 sm:w-72 h-auto object-contain" />
       </div>
 
-      <div class="text-center mb-6 reveal">
-        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-gold-dark flex items-center justify-center mx-auto mb-3.5 border border-gold/35 shadow-sm">
+      <div class="relative z-10 text-center mb-6 reveal">
+        <div
+          class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-[#C43668] flex items-center justify-center mx-auto mb-3.5 border border-[#FC89AC] shadow-sm">
           <i data-lucide="award" class="w-6 h-6 sm:w-7 sm:h-7"></i>
         </div>
-        <span class="text-xs sm:text-sm text-[#9E5F70] uppercase tracking-[0.25em] font-bold block mb-1">Corte de Honor</span>
-        <h3 class="serif text-3xl sm:text-5xl italic text-[#2B1F22]">Nuestros Padrinos</h3>
-        <p class="text-xs sm:text-base text-[#6C595F] font-normal mt-1.5">Personas especiales que nos acompañan en este nuevo inicio.</p>
+        <span class="display-caps text-xs sm:text-sm text-[#C43668] uppercase tracking-[0.25em] font-bold block mb-1">Corte
+          de Honor</span>
+        <h3 class="serif text-3xl sm:text-5xl italic text-[#2B1820]">Nuestras Madrinas</h3>
+        <p class="text-xs sm:text-base text-[#6E4F5C] italic font-normal mt-1.5">
+          Personas muy especiales que nos acompañan con su bendición en este nuevo inicio.
+        </p>
       </div>
 
-      <div class="grid grid-cols-2 gap-3 sm:gap-4 text-xs sm:text-base">
-        <div class="reveal bg-white border-2 border-[#EED6DD] rounded-2xl p-4 text-center shadow-blush-card">
-          <div class="w-10 h-10 rounded-full bg-[#FAF0F2] text-gold-dark flex items-center justify-center mx-auto mb-2">
-            <i data-lucide="book-open" class="w-5 h-5 text-gold-dark"></i>
+      <div class="relative z-10 max-w-md mx-auto">
+        <div class="reveal bg-white border-2 border-[#FC89AC] rounded-3xl p-6 sm:p-7 text-center shadow-blush-card">
+          <div
+            class="w-12 h-12 rounded-full bg-[#FFE0EA] text-[#C43668] flex items-center justify-center mx-auto mb-3 border border-[#FC89AC]">
+            <i data-lucide="heart" class="w-6 h-6 text-[#FC89AC]"></i>
           </div>
-          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-gold-dark block font-mono font-extrabold">Biblia</span>
-          <p class="font-bold text-[#2B1F22] text-sm sm:text-base mt-1">Nombre del Padrino</p>
-          <p class="text-xs sm:text-sm text-[#6C595F]">&amp; Nombre de la Madrina</p>
+          <span
+            class="display-caps text-xs uppercase tracking-widest text-gold-dark block font-bold mb-2">Madrinas de
+            Boda</span>
+          <p class="font-bold text-[#2B1820] text-base sm:text-lg">Gloria María Cruz Cruz</p>
+          <p class="font-bold text-[#2B1820] text-base sm:text-lg mt-1">&amp; Bertha Guadalupe Sánchez Paniagua</p>
         </div>
       </div>
     </section>
-    -->
 
     <!-- CÓDIGO DE VESTIMENTA CON SILUETAS Y PALETA DE COLORES -->
-    <section class="reveal p-6 sm:p-10 text-center bg-[#FCF3F5]/80">
-      <div class="relative flex py-3 items-center mb-6">
-        <div class="flex-grow border-t border-gold/35"></div>
-        <span class="flex-shrink mx-4 text-[#C48495] text-base font-serif">✦ ✦ ✦</span>
-        <div class="flex-grow border-t border-gold/35"></div>
+    <section class="reveal p-6 sm:p-10 text-center">
+      <div class="flex justify-center py-2 mb-5">
+        <img src="img/rosas-acuarela-separador.png" alt="" aria-hidden="true"
+          class="w-60 sm:w-72 h-auto object-contain" />
       </div>
 
       <div
-        class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-gold-dark flex items-center justify-center mx-auto mb-3.5 border border-gold/35 shadow-sm">
+        class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#FFE0EA] text-[#C43668] flex items-center justify-center mx-auto mb-3.5 border border-[#FC89AC]">
         <i data-lucide="sparkles" class="w-6 h-6 sm:w-7 sm:h-7"></i>
       </div>
-      <h3 class="serif text-3xl sm:text-5xl italic text-gold-dark mb-1">Código de Vestimenta</h3>
-      <span class="text-base sm:text-xl font-extrabold uppercase tracking-wider block mb-5 text-[#2B1F22]">
+      <h3 class="serif text-3xl sm:text-5xl italic text-gold-dark mb-1.5">Código de Vestimenta</h3>
+      <span class="display-caps text-sm sm:text-lg font-bold uppercase tracking-widest block mb-5 text-[#2B1820]">
         Elegante de Noche · Etiqueta
       </span>
 
       <!-- ILUSTRACIÓN VECTORIAL: VESTIDO Y ESMOQUIN -->
       <div
-        class="bg-white border-2 border-[#EED6DD] rounded-3xl p-6 sm:p-8 max-w-md mx-auto shadow-blush-card mb-6">
+        class="bg-white border-2 border-[#FC89AC] rounded-3xl p-6 sm:p-8 max-w-md mx-auto shadow-blush-card mb-6">
         <div class="flex items-center justify-center gap-8 sm:gap-12 py-2">
 
           <!-- Silueta Vestido de Gala -->
           <div class="flex flex-col items-center">
             <svg class="w-16 h-28 sm:w-20 sm:h-32 drop-shadow-sm" viewBox="0 0 100 160" fill="currentColor">
-              <path d="M40,16 Q50,22 60,16 Q50,25 40,16 Z" fill="#C48495" />
+              <path d="M40,16 Q50,22 60,16 Q50,25 40,16 Z" fill="#FC89AC" />
               <path
                 d="M36,28 C34,22 42,19 46,24 C50,27 50,27 54,24 C58,19 66,22 64,28 C62,38 60,48 58,58 C68,85 85,135 90,155 C70,158 30,158 10,155 C15,135 32,85 42,58 C40,48 38,38 36,28 Z"
-                fill="#2B1F22" />
+                fill="#2B1820" />
             </svg>
-            <span class="font-serif italic text-base sm:text-lg text-[#2B1F22] font-bold mt-2">Mujeres</span>
-            <span class="text-xs text-[#6C595F]">Vestido largo de noche</span>
+            <span class="serif italic text-base sm:text-lg text-[#2B1820] font-bold mt-2">Mujeres</span>
+            <span class="text-xs text-[#6E4F5C]">Vestido largo de noche</span>
           </div>
 
-          <div class="h-24 w-[1px] bg-[#EED6DD]"></div>
+          <div class="h-24 w-[1px] bg-[#FC89AC]"></div>
 
           <!-- Silueta Esmoquin / Etiqueta -->
           <div class="flex flex-col items-center">
             <svg class="w-16 h-28 sm:w-20 sm:h-32 drop-shadow-sm" viewBox="0 0 100 160" fill="currentColor">
               <polygon points="46,20 50,30 54,20 50,16" fill="#997B1E" />
-              <polygon points="48,30 52,30 53,52 50,56 47,52" fill="#2B1F22" />
-              <path d="M26,24 L36,18 L46,22 L40,54 L20,48 Z" fill="#2B1F22" />
-              <path d="M74,24 L64,18 L54,22 L60,54 L80,48 Z" fill="#2B1F22" />
-              <path d="M38,50 L42,95 L34,92 L22,48 Z" fill="#2B1F22" />
-              <path d="M62,50 L58,95 L66,92 L78,48 Z" fill="#2B1F22" />
+              <polygon points="48,30 52,30 53,52 50,56 47,52" fill="#2B1820" />
+              <path d="M26,24 L36,18 L46,22 L40,54 L20,48 Z" fill="#2B1820" />
+              <path d="M74,24 L64,18 L54,22 L60,54 L80,48 Z" fill="#2B1820" />
+              <path d="M38,50 L42,95 L34,92 L22,48 Z" fill="#2B1820" />
+              <path d="M62,50 L58,95 L66,92 L78,48 Z" fill="#2B1820" />
               <polygon points="44,25 56,25 58,85 42,85" fill="#FFFDFE" />
-              <rect x="36" y="90" width="12" height="66" rx="2" fill="#2B1F22" />
-              <rect x="52" y="90" width="12" height="66" rx="2" fill="#2B1F22" />
+              <rect x="36" y="90" width="12" height="66" rx="2" fill="#2B1820" />
+              <rect x="52" y="90" width="12" height="66" rx="2" fill="#2B1820" />
             </svg>
-            <span class="font-serif italic text-base sm:text-lg text-[#2B1F22] font-bold mt-2">Hombres</span>
-            <span class="text-xs text-[#6C595F]">Etiqueta / Traje formal</span>
+            <span class="serif italic text-base sm:text-lg text-[#2B1820] font-bold mt-2">Hombres</span>
+            <span class="text-xs text-[#6E4F5C]">Etiqueta / Traje formal</span>
           </div>
 
         </div>
@@ -603,84 +893,89 @@
 
       <!-- PALETA DE COLORES SUGERIDOS -->
       <div
-        class="max-w-md mx-auto bg-white border-2 border-[#EED6DD] rounded-2xl p-5 shadow-blush-card mb-5 text-center">
-        <span class="text-xs uppercase tracking-widest text-gold-dark font-mono font-bold block mb-3.5">Paleta Sugerida
-          para Invitados</span>
+        class="max-w-md mx-auto bg-white border-2 border-[#FC89AC] rounded-2xl p-5 shadow-blush-card mb-5 text-center">
+        <span class="display-caps text-xs uppercase tracking-widest text-gold-dark font-bold block mb-3.5">Paleta
+          Sugerida para Invitados</span>
         <div class="flex items-center justify-center gap-6 sm:gap-8 flex-wrap">
           <div class="flex flex-col items-center gap-1.5">
-            <span class="w-9 h-9 rounded-full bg-[#DFC48C] border-2 border-[#EED6DD] shadow-sm"></span>
-            <span class="text-xs text-[#6C595F] font-semibold">Dorado Suave</span>
+            <span class="w-9 h-9 rounded-full bg-[#DFC48C] border-2 border-[#FC89AC] shadow-sm"></span>
+            <span class="text-xs text-[#6E4F5C] font-semibold">Dorado Suave</span>
           </div>
           <div class="flex flex-col items-center gap-1.5">
-            <span class="w-9 h-9 rounded-full bg-[#1F6B52] border-2 border-[#EED6DD] shadow-sm"></span>
-            <span class="text-xs text-[#6C595F] font-semibold">Verde Esmeralda</span>
+            <span class="w-9 h-9 rounded-full bg-[#1F6B52] border-2 border-[#FC89AC] shadow-sm"></span>
+            <span class="text-xs text-[#6E4F5C] font-semibold">Verde Esmeralda</span>
           </div>
-          <!--
-            TODO: En el formulario el texto se cortó en "DORADO SUAVE. VERDE ESMERALDA Y".
-            Agrega aquí el tercer color cuando el cliente lo confirme:
           <div class="flex flex-col items-center gap-1.5">
-            <span class="w-9 h-9 rounded-full bg-[#COLOR_HEX] border-2 border-[#EED6DD] shadow-sm"></span>
-            <span class="text-xs text-[#6C595F] font-semibold">Tercer Color</span>
+            <span class="w-9 h-9 rounded-full bg-[#2E74B5] border-2 border-[#FC89AC] shadow-sm"></span>
+            <span class="text-xs text-[#6E4F5C] font-semibold">Azul</span>
           </div>
-          -->
         </div>
       </div>
 
       <!-- NOTA DE COLORES RESERVADOS / EVITAR -->
       <div
-        class="max-w-md mx-auto bg-white px-5 py-3.5 rounded-2xl border border-gold/40 shadow-blush-card flex flex-col sm:flex-row items-center justify-center gap-2.5 text-xs sm:text-sm">
-        <div class="flex items-center gap-1.5 shrink-0">
-          <span class="w-4 h-4 rounded-full bg-white border-2 border-[#D4AF37] inline-block shadow-sm"
-            title="Blanco"></span>
-          <span class="w-4 h-4 rounded-full bg-[#F5F0E1] border-2 border-[#D4AF37] inline-block shadow-sm"
-            title="Ivory"></span>
-          <span class="w-4 h-4 rounded-full bg-[#D81B60] border-2 border-[#D4AF37] inline-block shadow-sm"
-            title="Fucsia"></span>
+        class="max-w-md mx-auto bg-white px-5 py-4 rounded-2xl border border-gold/50 shadow-blush-card space-y-2.5 text-xs sm:text-sm">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="w-4 h-4 rounded-full bg-white border-2 border-[#D4AF37] inline-block shadow-sm"
+              title="Blanco"></span>
+            <span class="w-4 h-4 rounded-full bg-[#F5F0E1] border-2 border-[#D4AF37] inline-block shadow-sm"
+              title="Ivory"></span>
+            <span class="w-4 h-4 rounded-full bg-[#D81B60] border-2 border-[#D4AF37] inline-block shadow-sm"
+              title="Fucsia"></span>
+          </div>
+          <span class="font-bold text-gold-dark">
+            Agradecemos evitar los colores Blanco, Ivory y Fucsia.
+          </span>
         </div>
-        <span class="font-bold text-gold-dark">
-          Agradecemos evitar los colores blanco, ivory y fucsia.
-        </span>
+
+        <div class="border-t border-[#FFE0EA] pt-2.5 flex flex-col sm:flex-row items-center justify-center gap-2">
+          <span class="w-4 h-4 rounded-full bg-[#14233C] border-2 border-[#D4AF37] inline-block shadow-sm shrink-0"
+            title="Azul Marino"></span>
+          <span class="font-bold text-gold-dark">
+            El traje Azul Marino está reservado exclusivamente para el novio.
+          </span>
+        </div>
       </div>
 
       <!-- AVISO EVENTO FAMILIAR -->
       <div
-        class="mt-4 inline-flex items-center gap-2 text-xs sm:text-sm text-[#9E5F70] bg-white px-4 py-2 rounded-full border border-[#EED6DD] font-semibold">
-        <i data-lucide="heart" class="w-4 h-4 text-[#C48495]"></i>
+        class="mt-4 inline-flex items-center gap-2 text-xs sm:text-sm text-[#C43668] bg-[#FFE0EA] px-4 py-2 rounded-full border border-[#FC89AC] font-semibold">
+        <i data-lucide="heart" class="w-4 h-4 text-[#FC89AC]"></i>
         <span>Evento Familiar — Niños bienvenidos</span>
       </div>
     </section>
 
     <!-- MESA DE REGALOS -->
-    <section class="p-6 sm:p-10">
-      <div class="relative flex py-3 items-center mb-6">
-        <div class="flex-grow border-t border-gold/35"></div>
-        <span class="flex-shrink mx-4 text-[#C48495] text-base font-serif">✦ ✦ ✦</span>
-        <div class="flex-grow border-t border-gold/35"></div>
+    <section class="p-6 sm:p-10 bg-[#FEEAF1]">
+      <div class="flex justify-center py-2 mb-5">
+        <img src="img/rosas-acuarela-separador.png" alt="" aria-hidden="true"
+          class="w-60 sm:w-72 h-auto object-contain" />
       </div>
 
       <div class="text-center mb-6 reveal">
         <div
-          class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#FAF0F2] text-gold-dark flex items-center justify-center mx-auto mb-3.5 border border-gold/30">
+          class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-[#C43668] flex items-center justify-center mx-auto mb-3.5 border border-[#FC89AC] shadow-sm">
           <i data-lucide="gift" class="w-6 h-6 sm:w-7 sm:h-7"></i>
         </div>
-        <h3 class="serif text-3xl sm:text-5xl italic text-[#2B1F22] mb-2">Mesa de Regalos</h3>
-        <p class="text-xs sm:text-base text-[#6C595F] max-w-md mx-auto">
+        <h3 class="serif text-3xl sm:text-5xl italic text-[#2B1820] mb-2">Mesa de Regalos</h3>
+        <p class="text-xs sm:text-base text-[#6E4F5C] italic max-w-md mx-auto">
           Tu presencia es nuestro mejor regalo, pero si deseas hacernos un detalle:
         </p>
       </div>
 
       <div class="space-y-4 max-w-md mx-auto">
-        <!-- TODO: Agregar el Número de Evento de Liverpool cuando el cliente lo proporcione -->
-        <a href="https://mesaderegalos.liverpool.com.mx/" target="_blank" rel="noopener noreferrer"
-          class="reveal flex justify-between items-center p-5 bg-white border-2 border-[#EED6DD] hover:border-gold/60 rounded-3xl transition-all text-sm sm:text-base btn-interactive shadow-blush-card">
+        <a href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60099310" target="_blank"
+          rel="noopener noreferrer"
+          class="reveal flex justify-between items-center p-5 bg-white border-2 border-[#FC89AC] hover:border-gold/60 rounded-3xl transition-all text-sm sm:text-base btn-interactive shadow-blush-card">
           <div class="flex items-center gap-3.5">
             <div
-              class="w-11 h-11 rounded-2xl bg-[#FAF0F2] text-gold-dark flex items-center justify-center shrink-0 border border-gold/25">
-              <i data-lucide="shopping-bag" class="w-5 h-5 text-gold-dark"></i>
+              class="w-11 h-11 rounded-2xl bg-[#FFE0EA] text-[#C43668] flex items-center justify-center shrink-0 border border-[#FC89AC]">
+              <i data-lucide="shopping-bag" class="w-5 h-5 text-[#C43668]"></i>
             </div>
             <div>
-              <p class="font-bold text-base sm:text-lg text-[#2B1F22]">Liverpool</p>
-              <p class="text-xs sm:text-sm text-[#6C595F]">Mesa de Regalos — Cyndi &amp; Julio</p>
+              <p class="serif font-bold text-lg sm:text-xl text-[#2B1820]">Liverpool</p>
+              <p class="display-caps text-xs sm:text-sm text-gold-dark font-bold">Número de Evento: #60099310</p>
             </div>
           </div>
           <i data-lucide="arrow-up-right" class="w-5 h-5 text-gold-dark shrink-0"></i>
@@ -688,95 +983,72 @@
       </div>
     </section>
 
-    <!--
-      =======================================================================
-      HOSPEDAJE RECOMENDADO (Exclusivo VIP)
-      Opcional: Descomentar si el cliente decide recomendar algún hotel.
-      =======================================================================
-    <section id="feature-hoteles" class="p-6 sm:p-10 bg-[#FCF3F5]/80">
-      <div class="relative flex py-3 items-center mb-6">
-        <div class="flex-grow border-t border-gold/35"></div>
-        <span class="flex-shrink mx-4 text-[#C48495] text-base font-serif">✦ ✦ ✦</span>
-        <div class="flex-grow border-t border-gold/35"></div>
-      </div>
-      <div class="text-center mb-6 reveal">
-        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-gold-dark flex items-center justify-center mx-auto mb-3.5 border border-gold/35 shadow-sm">
-          <i data-lucide="hotel" class="w-6 h-6 sm:w-7 sm:h-7"></i>
-        </div>
-        <h3 class="serif text-3xl sm:text-5xl italic text-[#2B1F22] mb-1.5">Hospedaje Recomendado</h3>
-        <p class="text-xs sm:text-base text-[#6C595F]">Para nuestros seres queridos que viajan desde fuera:</p>
-      </div>
-      <div class="reveal bg-white border-2 border-[#EED6DD] rounded-3xl p-5 sm:p-6 text-sm sm:text-base space-y-2.5 shadow-blush-card max-w-md mx-auto">
-        <div class="flex items-center justify-between">
-          <p class="font-bold text-base sm:text-lg text-[#2B1F22]">Nombre del Hotel</p>
-          <span class="text-xs text-gold-dark font-mono font-bold">★★★★★</span>
-        </div>
-        <p class="text-xs sm:text-sm text-[#6C595F]">Referencia o distancia al Salón Country Royal.</p>
-      </div>
-    </section>
-    -->
-
     <!-- FORMULARIO DE CONFIRMACIÓN VIP -->
-    <section class="p-6 sm:p-10 text-center bg-[#FCF3F5]/90">
-      <div class="relative flex py-3 items-center mb-6">
-        <div class="flex-grow border-t border-gold/35"></div>
-        <span class="flex-shrink mx-4 text-[#C48495] text-base font-serif">✦ ✦ ✦</span>
-        <div class="flex-grow border-t border-gold/35"></div>
+    <section class="p-6 sm:p-10 text-center relative overflow-hidden">
+      <img src="img/rosas-acuarela-esquina.png" alt="" aria-hidden="true"
+        class="floral-corner absolute -bottom-3 -left-3 w-28 h-28 scale-y-[-1] opacity-60 object-contain" />
+      <img src="img/rosas-acuarela-esquina.png" alt="" aria-hidden="true"
+        class="floral-corner absolute -bottom-3 -right-3 w-28 h-28 rotate-180 opacity-60 object-contain" />
+
+      <div class="relative z-10 flex justify-center py-2 mb-5">
+        <img src="img/rosas-acuarela-separador.png" alt="" aria-hidden="true"
+          class="w-60 sm:w-72 h-auto object-contain" />
       </div>
 
       <div
-        class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white text-gold-dark flex items-center justify-center mx-auto mb-3.5 border border-gold/35 shadow-sm">
+        class="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#FFE0EA] text-[#C43668] flex items-center justify-center mx-auto mb-3.5 border border-[#FC89AC]">
         <i data-lucide="check-circle" class="w-6 h-6 sm:w-7 sm:h-7"></i>
       </div>
-      <h3 class="serif text-3xl sm:text-5xl italic text-[#2B1F22] mb-2 reveal">Confirmar Asistencia</h3>
-      <p class="text-xs sm:text-base text-[#6C595F] mb-6 reveal font-normal">
-        Agradecemos confirmar antes del <strong>25 de Diciembre de 2026</strong>.
+      <h3 class="relative z-10 serif text-3xl sm:text-5xl italic text-[#2B1820] mb-2 reveal">Confirmar Asistencia</h3>
+      <p class="relative z-10 text-xs sm:text-base text-[#6E4F5C] mb-6 reveal font-normal">
+        Agradecemos confirmar antes del <strong class="text-[#C43668]">25 de Diciembre de 2026</strong>.
       </p>
 
       <!-- Contenedor del formulario -->
       <div id="rsvpCardContainer"
-        class="reveal bg-white border-2 border-gold/35 rounded-3xl p-6 sm:p-8 text-left space-y-5 shadow-blush-gold max-w-md mx-auto">
+        class="relative z-10 reveal bg-white border-2 border-[#FC89AC] rounded-3xl p-6 sm:p-8 text-left space-y-5 shadow-blush-gold max-w-md mx-auto">
 
-        <div id="personalizedTicketBadge" class="bg-[#FAF0F2] border border-[#E8C5CF] rounded-2xl p-4 text-center">
-          <span class="text-[11px] uppercase tracking-widest text-[#9E5F70] font-mono font-bold block mb-0.5">Pases
+        <div id="personalizedTicketBadge"
+          class="bg-[#FFE0EA] border border-[#FC89AC] rounded-2xl p-4 text-center">
+          <span class="display-caps text-[11px] uppercase tracking-widest text-[#C43668] font-bold block mb-0.5">Pases
             Exclusivos</span>
-          <p class="font-serif italic text-lg sm:text-xl text-[#2B1F22]">
+          <p class="serif italic text-lg sm:text-xl text-[#2B1820]">
             Hemos reservado <span id="assignedTicketsText" class="font-bold text-gold-dark">2 lugares</span> en su
             honor.
           </p>
         </div>
 
-        <div>
-          <label class="block text-xs sm:text-sm font-bold text-gold-dark uppercase tracking-wider mb-2">
+        <div class="relative z-10">
+          <label class="display-caps block text-xs sm:text-sm font-bold text-gold-dark uppercase tracking-wider mb-2">
             Nombre Completo de Quien Confirma <span class="text-rose-500">*</span>
           </label>
           <input id="guestName" type="text" placeholder="Ej. Familia Gómez Herrera"
-            class="w-full bg-[#FDF8F9] border border-[#EED6DD] rounded-2xl px-4 py-3.5 text-sm sm:text-base text-[#2B1F22] focus:border-gold outline-none transition-colors" />
-          <p id="guestNameError" class="hidden text-xs text-rose-500 font-semibold mt-1.5 flex items-center gap-1">
+            class="w-full bg-[#FFF7FA] border border-[#FC89AC] rounded-2xl px-4 py-3.5 text-sm sm:text-base text-[#2B1820] focus:border-[#FC89AC] outline-none transition-colors" />
+          <p id="guestNameError" class="hidden text-xs text-rose-600 font-semibold mt-1.5 flex items-center gap-1">
             <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Por favor ingresa tu nombre completo para confirmar.
           </p>
         </div>
 
-        <div>
-          <label class="block text-xs sm:text-sm font-bold text-gold-dark uppercase tracking-wider mb-2">¿Asistirás a la
-            Boda?</label>
+        <div class="relative z-10">
+          <label class="display-caps block text-xs sm:text-sm font-bold text-gold-dark uppercase tracking-wider mb-2">¿Asistirás
+            a la Boda?</label>
           <select id="guestAttendance"
-            class="w-full bg-[#FDF8F9] border border-[#EED6DD] rounded-2xl px-4 py-3.5 text-sm sm:text-base text-[#2B1F22] focus:border-gold outline-none">
+            class="w-full bg-[#FFF7FA] border border-[#FC89AC] rounded-2xl px-4 py-3.5 text-sm sm:text-base text-[#2B1820] focus:border-[#FC89AC] outline-none">
             <option value="si">¡Sí, con mucho gusto asistiré!</option>
             <option value="no">Lamentablemente no podré asistir</option>
           </select>
         </div>
 
-        <div id="feature-pases">
-          <label class="block text-xs sm:text-sm font-bold text-gold-dark uppercase tracking-wider mb-2">Número de Pases
-            Confirmados</label>
+        <div id="feature-pases" class="relative z-10">
+          <label class="display-caps block text-xs sm:text-sm font-bold text-gold-dark uppercase tracking-wider mb-2">Número
+            de Pases Confirmados</label>
           <select id="guestTickets"
-            class="w-full bg-[#FDF8F9] border border-[#EED6DD] rounded-2xl px-4 py-3.5 text-sm sm:text-base text-[#2B1F22] focus:border-gold outline-none">
+            class="w-full bg-[#FFF7FA] border border-[#FC89AC] rounded-2xl px-4 py-3.5 text-sm sm:text-base text-[#2B1820] focus:border-[#FC89AC] outline-none">
           </select>
         </div>
 
-        <button id="sendWhatsAppRSVP"
-          class="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-2xl text-sm sm:text-base font-bold flex items-center justify-center gap-2.5 shadow-lg btn-shimmer btn-interactive btn-pulse-emerald">
+        <button id="sendWhatsAppRSVP" type="button"
+          class="relative z-10 w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-2xl text-sm sm:text-base font-bold flex items-center justify-center gap-2.5 shadow-lg btn-shimmer btn-interactive btn-pulse-emerald">
           <i data-lucide="message-circle" class="w-5 h-5"></i> Confirmar por WhatsApp
         </button>
       </div>
@@ -787,7 +1059,50 @@
   <!-- === SCRIPTS DE LÓGICA === -->
   <script src="js/config.js"></script>
   <script src="../../shared/js/invitation-core.js"></script>
+  <script>
+    // Personalización del sobre frontal (?invitado=...&pases=...) y animación en 3 fases
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var rawInv = params.get("invitado") || "";
+      var invName = rawInv.replace(/\+/g, " ").trim();
+      try {
+        invName = decodeURIComponent(invName).trim();
+      } catch (e) {}
+
+      var rawPases = parseInt(params.get("pases"), 10);
+      var guestNameEl = document.getElementById("envelopeGuestName");
+      var guestPassesEl = document.getElementById("envelopeGuestPasses");
+
+      if (invName && guestNameEl) {
+        guestNameEl.textContent = invName;
+      }
+      if (!isNaN(rawPases) && rawPases > 0 && guestPassesEl) {
+        guestPassesEl.textContent =
+          rawPases === 1 ? "Pase reservado ( 1 )" : "Pases reservados ( " + rawPases + " )";
+      }
+
+      var btn = document.getElementById("unsealBtn");
+      var stage = document.getElementById("envelopeStage");
+      var badge = document.getElementById("planBadge");
+      if (btn && stage) {
+        btn.addEventListener("click", function () {
+          // Fase 1 (0ms): se rompe el sello y la carta sale deslizándose del sobre
+          if (badge) badge.classList.add("opacity-0");
+          stage.classList.add("stage-pulling");
+
+          // Fase 2 (500ms): la carta pasa al frente, el sobre baja y la carta se acerca
+          setTimeout(function () {
+            stage.classList.add("stage-zooming");
+          }, 500);
+
+          // Fase 3 (1200ms): acercamiento final mientras se funde hacia toda la invitación
+          setTimeout(function () {
+            stage.classList.add("stage-reveal");
+          }, 1200);
+        });
+      }
+    })();
+  </script>
 </body>
 
 </html>
-

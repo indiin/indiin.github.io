@@ -5,3 +5,7 @@ marketing/
 node_modules/
 debug.log
 
+# Listas privadas de invitados y teléfonos (no publicar en GitHub Pages)
+clientes/**/*.xlsx
+clientes/**/Enlaces-WhatsApp-*.txt
+

@@ -83,6 +83,183 @@
       user-select: none;
     }
 
+    /* ==========================================
+       SOBRE VIRTUAL REALISTA INTERACTIVO (CARTA)
+       ========================================== */
+    .env-stage {
+      position: relative;
+      width: 100%;
+      max-width: 392px;
+      margin: 0 auto;
+      padding-top: 12px;
+    }
+
+    .env-shell {
+      position: relative;
+      width: 100%;
+      filter: drop-shadow(0 22px 42px rgba(158, 34, 78, 0.28));
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+
+    .env-body-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 390 / 485;
+    }
+
+    /* Solapa trasera superior en pico */
+    .env-back-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.55s ease;
+    }
+
+    /* Carta interior que asoma del sobre */
+    .env-letter {
+      position: absolute;
+      top: 11.5%;
+      left: 8.5%;
+      right: 8.5%;
+      height: 58%;
+      background: linear-gradient(180deg, #fffdfe 0%, #fff7fa 100%);
+      border: 1.5px solid #e6c675;
+      border-radius: 10px 10px 4px 4px;
+      box-shadow: 0 8px 26px rgba(43, 24, 32, 0.18);
+      padding: 16px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+      z-index: 2;
+      will-change: transform, box-shadow;
+      transition:
+        transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.58s ease,
+        border-radius 0.58s ease;
+    }
+
+    /* Bolsillo delantero del sobre (solapas laterales + triángulo inferior) */
+    .env-front-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.55s ease;
+    }
+
+    /* Sello de lacre dorado 3D */
+    .wax-seal-btn {
+      position: absolute;
+      top: 63.5%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      cursor: pointer;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: translate(-50%, -50%) scale(1.07);
+    }
+
+    .wax-seal-btn:active {
+      transform: translate(-50%, -50%) scale(0.96);
+    }
+
+    /* Textos en la solapa inferior del sobre */
+    .env-pocket-copy {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 8.5%;
+      z-index: 6;
+      text-align: center;
+      pointer-events: none;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease;
+    }
+
+    /* FASE 1: Se rompe el sello y la carta se desliza saliendo del sobre */
+    .env-stage.stage-pulling .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(1.24);
+      opacity: 0;
+    }
+
+    .env-stage.stage-pulling .env-letter {
+      transform: translateY(-48%) scale(1.02);
+      box-shadow: 0 18px 38px rgba(43, 24, 32, 0.26);
+    }
+
+    /* FASE 2: La carta pasa al frente, el sobre baja/desaparece y la carta se acerca para leerla */
+    .env-stage.stage-zooming .env-back-layer,
+    .env-stage.stage-zooming .env-front-layer,
+    .env-stage.stage-zooming .env-pocket-copy {
+      transform: translateY(95px) scale(0.92);
+      opacity: 0;
+    }
+
+    .env-stage.stage-zooming .env-letter {
+      z-index: 20;
+      border-radius: 18px;
+      transform: translateY(10%) scale(1.28);
+      box-shadow: 0 28px 65px rgba(158, 34, 78, 0.34), 0 0 0 2px rgba(212, 175, 55, 0.45);
+      transition:
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.72s ease,
+        border-radius 0.5s ease;
+    }
+
+    /* FASE 3: Acercamiento final fundido hacia la invitación digital completa */
+    .env-stage.stage-reveal .env-letter {
+      transform: translateY(6%) scale(1.42);
+      transition: transform 0.45s ease-in;
+    }
+
+    @keyframes invitationFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    #invitationContent:not(.hidden) {
+      animation: invitationFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .wax-seal-disc {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #f9e49e 0%, #dfb84e 42%, #b78a22 78%, #8b6514 100%);
+      box-shadow:
+        0 8px 22px rgba(43, 24, 32, 0.35),
+        inset 0 2px 5px rgba(255, 250, 224, 0.85),
+        inset 0 -3px 6px rgba(105, 72, 10, 0.65),
+        0 0 0 4px rgba(226, 199, 133, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wax-seal-inner {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 245, 204, 0.78);
+      background: radial-gradient(circle at 35% 30%, #f1d27a 0%, #c89b2f 65%, #9d7519 100%);
+      box-shadow: inset 0 2px 5px rgba(107, 74, 12, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff8de;
+      text-shadow: 0 1px 2px rgba(90, 62, 8, 0.75);
+    }
+
     /* Marca de agua de protección (INDIIN - VISTA PREVIA) */
     .preview-watermark-container {
       position: fixed;
@@ -136,50 +313,120 @@
   </audio>
 
   <!-- ========================================== -->
-  <!-- 1. PANTALLA INICIAL: SOBRE VIRTUAL         -->
+  <!-- 1. PANTALLA INICIAL: SOBRE EN FORMA CARTA  -->
   <!-- ========================================== -->
-  <div id="envelopeScreen"
-    class="fixed inset-0 z-50 bg-gradient-to-b from-[#FED0DE] via-[#FDB2C9] to-[#FCE4EC] flex flex-col items-center justify-center p-4 sm:p-6 text-center transition-all duration-700">
-    <div
-      class="max-w-md w-full bg-[#FFFDFE] border-2 border-[#FC89AC] rounded-3xl p-7 sm:p-11 shadow-2xl flex flex-col items-center relative overflow-hidden">
+  <div id="envelopeScreen" data-unseal-delay="1650"
+    class="fixed inset-0 z-50 bg-gradient-to-b from-[#FEE5EE] via-[#FCD0DF] to-[#FDE8F0] flex flex-col items-center justify-center p-4 sm:p-6 text-center transition-opacity duration-500 overflow-hidden">
 
-      <!-- Flores en esquinas del Sobre Virtual -->
-      <img src="img/rosas-acuarela-esquina.png" alt="" aria-hidden="true"
-        class="floral-corner absolute -top-2 -left-2 w-32 h-32 sm:w-36 sm:h-36 opacity-90 object-contain" />
-      <img src="img/rosas-acuarela-esquina.png" alt="" aria-hidden="true"
-        class="floral-corner absolute -bottom-2 -right-2 w-32 h-32 sm:w-36 sm:h-36 rotate-180 opacity-90 object-contain" />
+    <!-- Etiqueta superior discreta -->
+    <div id="planBadge"
+      class="display-caps mb-3 text-[11px] sm:text-xs font-bold text-[#C43668] uppercase tracking-[0.26em] bg-white/90 px-4 py-1.5 rounded-full border border-[#FC89AC] shadow-sm transition-opacity duration-300">
+      Invitación Especial
+    </div>
 
-      <!-- Destellos sutiles Dorado & Rosa Romántico -->
-      <div class="absolute -top-14 -right-14 w-56 h-56 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-14 -left-14 w-56 h-56 bg-[#FC89AC]/40 rounded-full blur-3xl pointer-events-none"></div>
+    <div id="envelopeStage" class="env-stage">
+      <div class="env-shell">
+        <div class="env-body-box">
 
-      <div id="planBadge"
-        class="relative z-10 display-caps mb-3 text-xs sm:text-sm font-bold text-gold-dark uppercase tracking-[0.22em] bg-[#FFE0EA] px-4 py-1.5 rounded-full border border-gold/40">
-        Invitación Especial
-      </div>
+          <!-- Capa trasera + solapa superior en pico (Tickle Me Pink) -->
+          <svg class="env-back-layer w-full h-full" viewBox="0 0 390 485" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="envBackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E86590" />
+                <stop offset="35%" stop-color="#D9527F" />
+                <stop offset="100%" stop-color="#C74270" />
+              </linearGradient>
+              <linearGradient id="envSideLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FC89AC" />
+                <stop offset="100%" stop-color="#E76A93" />
+              </linearGradient>
+              <linearGradient id="envSideRight" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FC89AC" />
+                <stop offset="100%" stop-color="#E76A93" />
+              </linearGradient>
+              <linearGradient id="envBottomFlap" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FA82A6" />
+                <stop offset="50%" stop-color="#F06F98" />
+                <stop offset="100%" stop-color="#DC5582" />
+              </linearGradient>
+              <linearGradient id="envGoldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F8E29D" />
+                <stop offset="50%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#F3D680" />
+              </linearGradient>
+            </defs>
+            <!-- Silueta del sobre abierto con pico superior redondeado -->
+            <path d="M 195 4 Q 204 4 214 12 L 384 150 Q 388 154 388 162 L 388 475 Q 388 483 380 483 L 10 483 Q 2 483 2 475 L 2 162 Q 2 154 6 150 L 176 12 Q 186 4 195 4 Z"
+              fill="url(#envBackGrad)" stroke="url(#envGoldTrim)" stroke-width="2" />
+          </svg>
 
-      <span
-        class="relative z-10 display-caps text-xs sm:text-sm uppercase tracking-[0.3em] text-[#C43668] mb-2 font-bold">Nuestra
-        Boda</span>
+          <!-- Carta interior que sobresale del sobre -->
+          <div class="env-letter">
+            <img src="img/rosas-acuarela-esquina.png" alt="" aria-hidden="true"
+              class="floral-corner absolute -top-2 -left-2 w-20 h-20 opacity-85 object-contain" />
+            <img src="img/rosas-acuarela-esquina.png" alt="" aria-hidden="true"
+              class="floral-corner absolute -top-2 -right-2 w-20 h-20 scale-x-[-1] opacity-85 object-contain" />
 
-      <button id="unsealBtn" type="button" class="relative z-10 my-6 group cursor-pointer btn-interactive"
-        aria-label="Abrir invitación">
-        <div
-          class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-gold-light via-gold to-gold-dark flex items-center justify-center text-white display-caps font-bold text-2xl sm:text-3xl shadow-blush-gold group-hover:scale-105 transition-transform border-2 border-white/95">
-          C &amp; J
+            <span class="relative z-10 serif text-2xl sm:text-[28px] text-[#B88B28] tracking-wide leading-none mt-1 mb-1">
+              Nuestra Boda
+            </span>
+            <span class="relative z-10 script text-2xl sm:text-[28px] text-[#2B1820] leading-none mb-2.5">
+              Cyndi &amp; Julio
+            </span>
+
+            <div class="relative z-10 w-[86%] aspect-[3/2] rounded-xl overflow-hidden border-2 border-[#FC89AC]/70 shadow-md bg-[#FFE0EA]">
+              <img src="img/foto3.jpg" alt="Cyndi & Julio"
+                class="w-full h-full object-cover object-[56%_48%]" />
+            </div>
+          </div>
+
+          <!-- Bolsillo delantero del sobre: solapas izquierda, derecha y triángulo inferior con detalles dorados -->
+          <svg class="env-front-layer w-full h-full" viewBox="0 0 390 485" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Solapa lateral izquierda -->
+            <path d="M 2 158 L 195 314 L 2 476 Z" fill="url(#envSideLeft)" stroke="url(#envGoldTrim)" stroke-width="1.4" />
+            <!-- Solapa lateral derecha -->
+            <path d="M 388 158 L 195 314 L 388 476 Z" fill="url(#envSideRight)" stroke="url(#envGoldTrim)" stroke-width="1.4" />
+            <!-- Solapa inferior frontal en pico -->
+            <path d="M 2 477 L 195 308 L 388 477 Q 388 483 380 483 L 10 483 Q 2 483 2 477 Z"
+              fill="url(#envBottomFlap)" stroke="url(#envGoldTrim)" stroke-width="1.8" />
+            <!-- Marco interior dorado delicado en los bordes laterales e inferior -->
+            <path d="M 12 178 L 12 469 L 378 469 L 378 178" fill="none" stroke="url(#envGoldTrim)" stroke-width="1" opacity="0.65" />
+            <!-- Filigrana dorada sutil en la base -->
+            <g transform="translate(195,468)" fill="url(#envGoldTrim)" opacity="0.9">
+              <circle cx="0" cy="0" r="3" />
+              <path d="M-8,0 Q-20,-7 -34,0 Q-20,5 -8,0 Z" />
+              <path d="M8,0 Q20,-7 34,0 Q20,5 8,0 Z" />
+              <path d="M-40,0 Q-54,-4 -68,0" fill="none" stroke="url(#envGoldTrim)" stroke-width="1.2" />
+              <path d="M40,0 Q54,-4 68,0" fill="none" stroke="url(#envGoldTrim)" stroke-width="1.2" />
+            </g>
+          </svg>
+
+          <!-- Sello de lacre dorado interactivo -->
+          <button id="unsealBtn" type="button" class="wax-seal-btn group" aria-label="Presiona el sello para abrir la invitación">
+            <div class="absolute -inset-2 rounded-full border-2 border-[#F8E29D]/75 animate-ping"></div>
+            <div class="wax-seal-disc">
+              <div class="wax-seal-inner">
+                <span class="display-caps font-bold text-lg tracking-wider">C&amp;J</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Texto personalizado en el frente del sobre -->
+          <div class="env-pocket-copy">
+            <p class="text-[11px] sm:text-xs text-white/95 italic tracking-wide mb-1.5 drop-shadow-sm">
+              Presiona el sello para abrir la invitación
+            </p>
+            <p id="envelopeGuestName"
+              class="serif text-xl sm:text-2xl text-[#FFF4CC] font-semibold tracking-wide leading-tight drop-shadow-sm truncate">
+              Cyndi &amp; Julio
+            </p>
+            <p id="envelopeGuestPasses"
+              class="display-caps text-xs sm:text-sm text-white/95 font-semibold tracking-widest mt-1 drop-shadow-sm">
+              Sábado, 16 de Enero de 2027
+            </p>
+          </div>
+
         </div>
-        <div class="absolute -inset-2 rounded-full border-2 border-[#FC89AC]/65 animate-ping"></div>
-      </button>
-
-      <h2 class="relative z-10 script text-5xl sm:text-6xl text-[#2B1820] mb-2 leading-tight">Cyndi &amp; Julio</h2>
-      <p class="relative z-10 text-sm sm:text-base text-[#6E4F5C] mb-6 italic font-medium">
-        Toca el sello para abrir la invitación
-      </p>
-
-      <div
-        class="relative z-10 flex items-center gap-2 text-sm sm:text-base text-[#C43668] bg-[#FFE0EA] border border-[#FC89AC] px-5 py-2 rounded-full font-bold">
-        <i data-lucide="calendar" class="w-4 h-4 text-gold-dark"></i>
-        <span>Sábado, 16 de Enero de 2027</span>
       </div>
     </div>
   </div>
@@ -854,6 +1101,50 @@
   <!-- === SCRIPTS DE LÓGICA === -->
   <script src="js/config.js"></script>
   <script src="../../shared/js/invitation-core.js"></script>
+  <script>
+    // Personalización del sobre frontal (?invitado=...&pases=...) y animación en 3 fases
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var rawInv = params.get("invitado") || "";
+      var invName = rawInv.replace(/\+/g, " ").trim();
+      try {
+        invName = decodeURIComponent(invName).trim();
+      } catch (e) {}
+
+      var rawPases = parseInt(params.get("pases"), 10);
+      var guestNameEl = document.getElementById("envelopeGuestName");
+      var guestPassesEl = document.getElementById("envelopeGuestPasses");
+
+      if (invName && guestNameEl) {
+        guestNameEl.textContent = invName;
+      }
+      if (!isNaN(rawPases) && rawPases > 0 && guestPassesEl) {
+        guestPassesEl.textContent =
+          rawPases === 1 ? "Pase reservado ( 1 )" : "Pases reservados ( " + rawPases + " )";
+      }
+
+      var btn = document.getElementById("unsealBtn");
+      var stage = document.getElementById("envelopeStage");
+      var badge = document.getElementById("planBadge");
+      if (btn && stage) {
+        btn.addEventListener("click", function () {
+          // Fase 1 (0ms): se rompe el sello y la carta sale deslizándose del sobre
+          if (badge) badge.classList.add("opacity-0");
+          stage.classList.add("stage-pulling");
+
+          // Fase 2 (500ms): la carta pasa al frente, el sobre baja y la carta se acerca
+          setTimeout(function () {
+            stage.classList.add("stage-zooming");
+          }, 500);
+
+          // Fase 3 (1200ms): acercamiento final mientras se funde hacia toda la invitación
+          setTimeout(function () {
+            stage.classList.add("stage-reveal");
+          }, 1200);
+        });
+      }
+    })();
+  </script>
 
   <!-- ========================================== -->
   <!-- MARCA DE AGUA FIJA (VISTA PREVIA)          -->
