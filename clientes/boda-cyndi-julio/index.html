@@ -97,8 +97,6 @@
     .env-shell {
       position: relative;
       width: 100%;
-      filter: drop-shadow(0 22px 42px rgba(158, 34, 78, 0.28));
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
     }
 
     .env-body-box {
@@ -107,15 +105,18 @@
       aspect-ratio: 390 / 485;
     }
 
-    /* Solapa trasera superior en pico */
+    /* Solapa trasera superior en pico (solo transform + opacity en GPU) */
     .env-back-layer {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.55s ease;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
     }
 
-    /* Carta interior que asoma del sobre */
+    /* Carta interior que asoma del sobre (100% GPU compositor, sin animar box-shadow ni border-radius) */
     .env-letter {
       position: absolute;
       top: 11.5%;
@@ -124,19 +125,18 @@
       height: 58%;
       background: linear-gradient(180deg, #fffdfe 0%, #fff7fa 100%);
       border: 1.5px solid #e6c675;
-      border-radius: 10px 10px 4px 4px;
-      box-shadow: 0 8px 26px rgba(43, 24, 32, 0.18);
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(158, 34, 78, 0.22);
       padding: 16px 16px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
       overflow: hidden;
       z-index: 2;
-      will-change: transform, box-shadow;
-      transition:
-        transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.58s ease,
-        border-radius 0.58s ease;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      will-change: transform;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Bolsillo delantero del sobre (solapas laterales + triángulo inferior) */
@@ -145,7 +145,10 @@
       inset: 0;
       z-index: 4;
       pointer-events: none;
-      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.55s ease;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
     }
 
     /* Sello de lacre dorado 3D */
@@ -153,18 +156,20 @@
       position: absolute;
       top: 63.5%;
       left: 50%;
-      transform: translate(-50%, -50%);
+      transform: translate3d(-50%, -50%, 0);
       z-index: 10;
       cursor: pointer;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
     }
 
     .wax-seal-btn:hover {
-      transform: translate(-50%, -50%) scale(1.07);
+      transform: translate3d(-50%, -50%, 0) scale(1.07);
     }
 
     .wax-seal-btn:active {
-      transform: translate(-50%, -50%) scale(0.96);
+      transform: translate3d(-50%, -50%, 0) scale(0.96);
     }
 
     /* Textos en la solapa inferior del sobre */
@@ -176,43 +181,45 @@
       z-index: 6;
       text-align: center;
       pointer-events: none;
-      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s ease;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+      transition: transform 0.52s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.42s ease;
     }
 
     /* FASE 1: Se rompe el sello y la carta se desliza saliendo del sobre */
+    .env-stage.stage-pulling .wax-ping {
+      animation: none;
+      opacity: 0;
+    }
+
     .env-stage.stage-pulling .wax-seal-btn {
-      transform: translate(-50%, -50%) scale(1.24);
+      transform: translate3d(-50%, -50%, 0) scale(1.22);
       opacity: 0;
     }
 
     .env-stage.stage-pulling .env-letter {
-      transform: translateY(-48%) scale(1.02);
-      box-shadow: 0 18px 38px rgba(43, 24, 32, 0.26);
+      transform: translate3d(0, -46%, 0) scale(1.02);
     }
 
     /* FASE 2: La carta pasa al frente, el sobre baja/desaparece y la carta se acerca para leerla */
     .env-stage.stage-zooming .env-back-layer,
     .env-stage.stage-zooming .env-front-layer,
     .env-stage.stage-zooming .env-pocket-copy {
-      transform: translateY(95px) scale(0.92);
+      transform: translate3d(0, 90px, 0) scale(0.93);
       opacity: 0;
     }
 
     .env-stage.stage-zooming .env-letter {
       z-index: 20;
-      border-radius: 18px;
-      transform: translateY(10%) scale(1.28);
-      box-shadow: 0 28px 65px rgba(158, 34, 78, 0.34), 0 0 0 2px rgba(212, 175, 55, 0.45);
-      transition:
-        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.72s ease,
-        border-radius 0.5s ease;
+      transform: translate3d(0, 10%, 0) scale(1.26);
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* FASE 3: Acercamiento final fundido hacia la invitación digital completa */
     .env-stage.stage-reveal .env-letter {
-      transform: translateY(6%) scale(1.42);
-      transition: transform 0.45s ease-in;
+      transform: translate3d(0, 6%, 0) scale(1.38);
+      transition: transform 0.42s ease-in;
     }
 
     @keyframes invitationFadeIn {
@@ -333,7 +340,7 @@
             </span>
 
             <div class="relative z-10 w-[86%] aspect-[3/2] rounded-xl overflow-hidden border-2 border-[#FC89AC]/70 shadow-md bg-[#FFE0EA]">
-              <img src="img/foto3.jpg" alt="Cyndi & Julio"
+              <img src="img/foto3-sobre.jpg" alt="Cyndi & Julio" decoding="async"
                 class="w-full h-full object-cover object-[56%_48%]" />
             </div>
           </div>
@@ -361,7 +368,7 @@
 
           <!-- Sello de lacre dorado interactivo -->
           <button id="unsealBtn" type="button" class="wax-seal-btn group" aria-label="Presiona el sello para abrir la invitación">
-            <div class="absolute -inset-2 rounded-full border-2 border-[#F8E29D]/75 animate-ping"></div>
+            <div class="wax-ping absolute -inset-2 rounded-full border-2 border-[#F8E29D]/75 animate-ping"></div>
             <div class="wax-seal-disc">
               <div class="wax-seal-inner">
                 <span class="display-caps font-bold text-lg tracking-wider">C&amp;J</span>
