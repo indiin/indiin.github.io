@@ -152,10 +152,22 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       if (bgMusic) {
-        bgMusic.volume = 0.6;
-        bgMusic
-          .play()
-          .catch((err) => console.log("Audio esperando interacción:", err));
+        if (totalDelay > 500) {
+          // Desbloquea y precarga el audio en silencio dentro del gesto del usuario
+          // (requisito estricto de Safari iOS) para que comience a sonar desde 0:00
+          // exactamente cuando se muestre toda la invitación.
+          bgMusic.muted = true;
+          bgMusic.volume = 0;
+          bgMusic
+            .play()
+            .catch((err) => console.log("Audio esperando interacción:", err));
+        } else {
+          bgMusic.muted = false;
+          bgMusic.volume = 0.6;
+          bgMusic
+            .play()
+            .catch((err) => console.log("Audio esperando interacción:", err));
+        }
       }
 
       setTimeout(() => {
@@ -163,6 +175,21 @@ document.addEventListener("DOMContentLoaded", () => {
         if (invitationContent) invitationContent.classList.remove("hidden");
         window.scrollTo({ top: 0, behavior: "instant" });
         initScrollReveal(); // Iniciar animaciones de scroll
+
+        if (bgMusic && totalDelay > 500) {
+          try {
+            bgMusic.currentTime = 0;
+          } catch {
+            // Ignorar si aún no está listo para seek
+          }
+          bgMusic.muted = false;
+          bgMusic.volume = 0.6;
+          if (bgMusic.paused) {
+            bgMusic
+              .play()
+              .catch((err) => console.log("Audio esperando interacción:", err));
+          }
+        }
       }, totalDelay);
     });
   }
