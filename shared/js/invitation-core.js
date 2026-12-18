@@ -654,7 +654,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Acción de Confirmar
   if (sendBtn) {
+    let isSubmittingRsvp = false;
+
     sendBtn.addEventListener("click", () => {
+      if (isSubmittingRsvp) return;
+
       const name = guestNameInput ? guestNameInput.value.trim() : "";
 
       // Validación del nombre
@@ -687,7 +691,12 @@ document.addEventListener("DOMContentLoaded", () => {
             ? "1"
             : "0";
 
-      // 1. Envío silencioso a Google Sheets (sendBeacon sobrevive a la redirección móvil a WhatsApp)
+      // 1. Envío silencioso a Google Sheets
+      // Usamos fetch con mode:"no-cors" + credentials:"omit" + keepalive:true en lugar de
+      // navigator.sendBeacon(), porque sendBeacon() fuerza mode:"cors" + credentials:"include",
+      // lo cual falla en Google Apps Script (/exec) cuando el navegador tiene sesiones/cookies de
+      // Google activas (multi-cuenta), Safari ITP o WebViews de WhatsApp/Instagram.
+      let sheetRequestPromise = null;
       if (INVITATION_CONFIG.sheetScriptUrl) {
         const payloadStr = JSON.stringify({
           nombre: name,
@@ -695,30 +704,14 @@ document.addEventListener("DOMContentLoaded", () => {
           pases: ticketsCount,
         });
 
-        let beaconSent = false;
-        if (typeof navigator.sendBeacon === "function") {
-          try {
-            const blob = new Blob([payloadStr], {
-              type: "text/plain;charset=UTF-8",
-            });
-            beaconSent = navigator.sendBeacon(
-              INVITATION_CONFIG.sheetScriptUrl,
-              blob,
-            );
-          } catch {
-            beaconSent = false;
-          }
-        }
-
-        if (!beaconSent) {
-          fetch(INVITATION_CONFIG.sheetScriptUrl, {
-            method: "POST",
-            mode: "no-cors",
-            keepalive: true,
-            headers: { "Content-Type": "text/plain;charset=UTF-8" },
-            body: payloadStr,
-          }).catch((err) => console.log("Registro Sheets en cola:", err));
-        }
+        sheetRequestPromise = fetch(INVITATION_CONFIG.sheetScriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          credentials: "omit",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: payloadStr,
+        }).catch((err) => console.log("Registro Sheets en cola:", err));
       }
 
       // 2. Preparar mensaje y URL de WhatsApp
@@ -752,10 +745,32 @@ document.addEventListener("DOMContentLoaded", () => {
         JSON.stringify(confirmationData),
       );
 
-      // 4. Actualizar la UI ANTES de navegar para que al regresar esté lista
-      renderAsistenciaYaConfirmada(confirmationData);
+      // 4. En móviles con Google Sheets activo, esperamos brevemente (máx. 1.5s) a que
+      // la petición POST termine de enviarse antes de saltar a la app de WhatsApp para
+      // evitar que iOS/Android o el WebView cancelen la conexión al cambiar de app.
+      if (isMobileDevice() && sheetRequestPromise) {
+        isSubmittingRsvp = true;
+        const originalBtnHtml = sendBtn.innerHTML;
+        sendBtn.disabled = true;
+        sendBtn.textContent = "Guardando confirmación...";
 
-      // 5. Abrir WhatsApp de forma segura en móviles y escritorio
+        const timeoutFallback = new Promise((resolve) =>
+          setTimeout(resolve, 1500),
+        );
+
+        Promise.race([sheetRequestPromise, timeoutFallback]).finally(() => {
+          sendBtn.innerHTML = originalBtnHtml;
+          sendBtn.disabled = false;
+          isSubmittingRsvp = false;
+          renderAsistenciaYaConfirmada(confirmationData);
+          openWhatsApp(waUrl);
+        });
+        return;
+      }
+
+      // 5. En escritorio (o sin Sheets) actualizamos la UI y abrimos WhatsApp de forma síncrona
+      // dentro del gesto de clic para evitar bloqueos de ventanas emergentes.
+      renderAsistenciaYaConfirmada(confirmationData);
       openWhatsApp(waUrl);
     });
   }
